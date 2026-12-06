@@ -271,7 +271,71 @@ sup a {
 .hero .split {
     grid-template-columns: 7fr 5fr;
     gap: var(--s3);
-    align-items: center;
+    align-items: start;   /* Fotos oben auf gleicher Höhe wie der Titel */
+}
+
+/* Hinweis: Symbolbilder, keine Tierheimhunde */
+.polaroid-area {
+    position: relative;
+}
+
+/* Hinweis als Sprechblase: erscheint, wenn man mit der Maus auf die Fotos geht */
+.polaroid-note {
+    position: absolute;
+    top: 372px;   /* direkt unter den Fotos */
+    left: 50%;
+    z-index: 5;
+    width: max-content;
+    max-width: 280px;
+    margin: 0;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--cream);
+    background: var(--bordeaux);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px -12px rgba(59, 15, 15, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+/* kleiner Pfeil oben an der Blase, zeigt auf die Fotos */
+.polaroid-note::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 12px;
+    height: 12px;
+    background: var(--bordeaux);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.polaroids:hover ~ .polaroid-note,
+.polaroids:focus-visible ~ .polaroid-note {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Handy und Tablet: dieselbe Blase, nach dem Antippen der Fotos kurz sichtbar (script.js setzt .show-note) */
+@media (max-width: 860px) {
+    .polaroid-note {
+        top: 322px;   /* Fotos sind dort 330 px hoch */
+        width: min(300px, 90vw);
+    }
+}
+
+.polaroid-area.show-note .polaroid-note {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Fazit-Text über die ganze Breite */
+#fazit .container > p {
+    max-width: none;
 }
 
 .cards {
@@ -459,8 +523,8 @@ sup a {
 }
 
 .hero-lead {
-    max-width: 34ch;
-    margin: 0 0 28px;
+    max-width: none;   /* über die ganze Breite */
+    margin: 40px 0 0;
     font-size: 22px;
     line-height: 1.35;
 }
@@ -1147,7 +1211,7 @@ details p {
 
 /* --- Footer --- */
 .site-footer {
-    padding: 48px 0 24px;
+    padding: 48px 0 0;
     font-family: var(--font-text), sans-serif;
     font-size: 15px;
     color: var(--muted);
@@ -1170,8 +1234,23 @@ details p {
     margin: 0 0 6px;
 }
 
+/* Untere Zeile klar von den Quellen getrennt: Linie, Abstand, eigene Fläche */
+.footer-bottom {
+    margin-top: var(--s2);
+    padding: 20px 0;
+    text-align: center;
+    background: rgba(122, 69, 48, 0.08);
+    border-top: 2px solid var(--bordeaux);
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
 .site-footer .copyright {
-    margin: var(--s1) 0 0;
+    margin: 6px 0 0;
+    font-weight: 600;
+    color: var(--bordeaux);
     text-align: center;
 }
 
@@ -1211,7 +1290,7 @@ details p {
 }
 
 .sources {
-    max-width: 80ch;
+    max-width: none;
     margin: 0 0 var(--s1);
     padding-left: 22px;
 }
@@ -1331,6 +1410,11 @@ details p {
 
     .hero-numbers {
         margin-top: var(--s2);
+    }
+
+    .hero-lead {
+        margin-top: 16px;
+        font-size: 18px;
     }
 
     .hero-actions {

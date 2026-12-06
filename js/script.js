@@ -40,7 +40,8 @@ async function loadData(url) {
 }
 
 function formatNumber(number) {
-    return new Intl.NumberFormat('de-CH').format(number);
+    // immer derselbe Apostroph wie im Text: 1’288 (Browser geben sonst ' oder ’ aus)
+    return new Intl.NumberFormat('de-CH').format(number).replace(/['’]/g, '’');
 }
 
 function percentChange(start, end) {
@@ -229,8 +230,8 @@ function createWiderspruchChart() {
 
     /** @type {Object[]} */
     const datasets = [
-        { label: 'Hunde im Land', key: 'land', data: land, borderColor: lineColor(COLORS.peach, 'land'), backgroundColor: COLORS.peach },
-        { label: 'Hunde im Heim', key: 'heim', data: heim, borderColor: lineColor(COLORS.cream, 'heim'), backgroundColor: COLORS.cream },
+        { label: 'Hunde in der Schweiz', key: 'land', data: land, borderColor: lineColor(COLORS.peach, 'land'), backgroundColor: COLORS.peach },
+        { label: 'Hunde im Tierheim', key: 'heim', data: heim, borderColor: lineColor(COLORS.cream, 'heim'), backgroundColor: COLORS.cream },
     ].map(dataset => ({ ...dataset, borderWidth: 3, tension: 0.3, pointRadius: 3 }));
 
     if (tipp !== null) {
@@ -538,14 +539,13 @@ function buildTrail() {
     const scrolly = document.querySelector('.scrolly');
     const stepsBox = scrolly.querySelector('.steps').getBoundingClientRect();
     const simBox = scrolly.querySelector('.sim').getBoundingClientRect();
-    const besideEachOther = simBox.left > stepsBox.right;   // Computer: Karten links, Simulation rechts
 
     // Text zählt Zeile für Zeile (nur so breit wie der Text wirklich ist), Kästen als Ganzes
     const isText = (element) => element.matches('p, h1, h2, h3, li, label') && !element.matches('.info-card');
     const range = document.createRange();
     const blocks = [];
     document.querySelectorAll(selector).forEach(element => {
-        if (besideEachOther && scrolly.contains(element)) return;
+        if (scrolly.contains(element)) return;   // Simulation: eigene Regel weiter unten
         if (isText(element) && element.closest('figure, .info-card, .list-card, details, .polaroids, .sim')) return;
 
         let rects = [element.getBoundingClientRect()];
@@ -561,8 +561,9 @@ function buildTrail() {
     });
 
     // Simulation: gerade nach unten durch die Mitte der Kartenspalte. Auf den Karten selbst keine Pfote.
+    // Auf dem Handy ist die Kartenspalte die ganze Breite, die Simulation deckt die Pfoten oben ab.
     const cards = [];
-    if (besideEachOther) {
+    {
         const middle = stepsBox.left + stepsBox.width / 2;
         const box = scrolly.getBoundingClientRect();
         // links erst ab kurz vor der ersten Karte sperren, damit die Spur unter dem Titel in den Gang findet
@@ -797,8 +798,8 @@ function addDog() {
     dogs.push({
         x: -12,
         y: shelter.canvasHeight / 2,
-        targetX: shelter.x + 18 + Math.random() * (shelter.width - 36),
-        targetY: shelter.y + 18 + Math.random() * (shelter.height - 36),
+        targetX: shelter.x + 20 + Math.random() * (shelter.width - 40),
+        targetY: shelter.y + 20 + Math.random() * (shelter.height - 40),
         state: 'kommt',
         staysLong: staysLong,
         stay: staysLong ? 24 + Math.random() * 14 : 1.6 + Math.random() * 2.4,   // Sekunden im Heim
@@ -850,8 +851,10 @@ function drawSimulation() {
     ctx.fillText(isSmall() ? 'Zuhause' : 'Neues Zuhause', shelter.x + shelter.width + (shelter.canvasWidth - shelter.x - shelter.width) / 2, 26);
 
     dogs.forEach(dog => {
-        if (dog.staysLong) drawDog(dog.x, dog.y, 11, COLORS.brown, COLORS.bordeaux);
-        else drawDog(dog.x, dog.y, 9, COLORS.peach, COLORS.orange);
+        // auf kleinen Bildschirmen kleinere Hunde, damit sie im Heim-Kasten bleiben
+        const scale = isSmall() ? 0.7 : 1;
+        if (dog.staysLong) drawDog(dog.x, dog.y, 11 * scale, COLORS.brown, COLORS.bordeaux);
+        else drawDog(dog.x, dog.y, 9 * scale, COLORS.peach, COLORS.orange);
     });
 
     if (flash > 0) {
@@ -1006,6 +1009,14 @@ function setupPolaroids(stack, images) {
     }
     restartTimer();
     small.addEventListener('change', restartTimer);
+
+    // Handy: Hinweis-Blase nach dem Antippen 2 Sekunden zeigen (es gibt dort kein Hovern)
+    let noteTimer;
+    stack.addEventListener('touchstart', () => {
+        stack.parentElement.classList.add('show-note');
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => stack.parentElement.classList.remove('show-note'), 2000);
+    }, { passive: true });
 
     stack.addEventListener('click', (event) => {
         const clicked = event.target.closest('.polaroid');
