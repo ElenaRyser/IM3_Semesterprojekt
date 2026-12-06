@@ -10,10 +10,10 @@
           content="Datenrecherche 2016–2025: Warum in Schweizer Tierheimen weniger Hunde registriert sind und die Heime trotzdem am Limit arbeiten.">
 
     <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/style.css?v=27">
+    <link rel="stylesheet" href="css/style.css?v=40">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script src="js/script.js?v=29" type="module"></script>
+    <script src="js/script.js?v=40" type="module"></script>
 </head>
 <body>
 
@@ -33,7 +33,10 @@
             <svg class="icon"><use href="#paw"/></svg>
             Spurensuche
         </a>
-        <nav class="nav" aria-label="Kapitel">
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="kapitel-menu" aria-label="Kapitel öffnen">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav" id="kapitel-menu" aria-label="Kapitel">
             <span class="nav-pill" aria-hidden="true"></span>
             <a href="#prolog">Prolog</a>
             <a href="#widerspruch">Der Widerspruch</a>
@@ -68,18 +71,18 @@
                             <figcaption><svg class="icon"><use href="#paw"/></svg><span class="breed"></span><small>Symbolbild · Dog CEO API</small></figcaption>
                         </figure>
                     </div>
-                    <p class="small polaroid-hint"><svg class="icon"><use href="#paw"/></svg> Links oder rechts tippen zum Blättern</p>
+                    <p class="small polaroid-hint"><svg class="icon"><use href="#paw"/></svg> <span class="hint-wide">Links oder rechts tippen zum Blättern</span><span class="hint-small">Tippen für den nächsten Hund</span></p>
                 </div>
             </div>
 
             <div class="hero-numbers">
                 <p>
-                    <span class="chart-number" id="kpi-bestand">1'288</span>
+                    <span class="chart-number" id="kpi-bestand">1’288</span>
                     Hunde waren Ende Dezember 2025 in Schweizer Tierheimen registriert.<sup><a href="#q1">1</a></sup>
                 </p>
                 <p>
-                    <span class="chart-number">1'696</span>
-                    Hunde nahmen allein die Heime des Schweizer Tierschutzes 2025 auf.<sup><a href="#q5">5</a></sup>
+                    <span class="chart-number">1’696</span>
+                    Hunde wurden allein von Heimen des Schweizer Tierschutzes 2025 aufgenommen.<sup><a href="#q5">5</a></sup>
                 </p>
             </div>
 
@@ -114,8 +117,7 @@
                     Strubeli sprach von sogenannten «Corona-Anschaffungstieren».<sup><a href="#q3">3</a></sup>
                 </p>
                 <p class="statement statement--small">
-                    Mehr Hunde im Land, mehr Notfälle im Heim? Bevor wir die Daten zeigen,
-                    eine Frage an Sie.
+                    Doch bedeuten mehr Hunde im Land automatisch auch mehr Notfälle im Heim? Bevor wir die Daten zeigen, eine Frage an Sie.
                 </p>
             </div>
 
@@ -149,18 +151,17 @@
                 <p class="kicker">Kapitel 1</p>
                 <h2>Draussen mehr Hunde, drinnen weniger</h2>
                 <p>
-                    Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund
-                    10 Prozent gewachsen. Ende 2025 waren es 552'538.<sup><a href="#q1">1</a></sup>
+                    Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % angestiegen. Ende 2025 waren es 552’538.<sup><a href="#q1">1</a></sup>
                 </p>
                 <p>
-                    Am stärksten wuchs sie in den Corona-Jahren. Gesucht waren vor allem
-                    Welpen, und viele kamen aus dem Ausland: 2020 wurden rund 30'700 Hunde
+                    Am stärksten explodierte sie in den Corona-Jahren. Gesucht waren vor allem
+                    Welpen, von denen viele aus dem Ausland stammten: 2020 wurden rund 30’700 Hunde
                     in die Schweiz importiert.<sup><a href="#q8">8</a></sup> Seit 2023 flacht die Kurve ab.
                 </p>
                 <p>
                     In den Heimen geht es in die andere Richtung. Seit dem Höchststand Ende
                     2017 sinkt die Zahl der Heimhunde fast ununterbrochen, bis 2025 um rund
-                    40 Prozent.
+                    40 %.
                 </p>
                 <p class="question">Wo ist die Welle geblieben?</p>
             </div>
@@ -174,7 +175,7 @@
                 </div>
                 <div class="chart-box">
                     <canvas id="chart-widerspruch" role="img"
-                            aria-label="Liniendiagramm: Hunde im Land plus 10 Prozent, Hunde im Heim minus 40 Prozent seit 2018."></canvas>
+                            aria-label="Liniendiagramm: Hunde im Land plus 10 %, Hunde im Heim minus 40 % seit 2018."></canvas>
                 </div>
                 <button class="replay" type="button" data-chart="chart-widerspruch"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Nochmals abspielen</button>
                 <figcaption class="chart-source">
@@ -253,13 +254,13 @@
                     2024 nahmen die 66 STS-Sektionen 1826 Hunde auf, kaum weniger als im
                     Vorjahr.<sup><a href="#q4">4</a></sup> Die Mischung hat sich aber verschoben:
                     1009 Hunde wurden freiwillig abgegeben, 2023 waren es 865. Das sind
-                    17 Prozent mehr.
+                    17 % mehr.
                 </p>
                 <p>
                     Ein entlaufener Hund geht oft schnell zurück nach Hause. Ein abgegebener
                     Hund braucht ein neues Zuhause, und das dauert.
                 </p>
-                <p class="question">Wie können mehr Hunde ins Heim kommen, als je gleichzeitig darin sind?</p>
+                <p class="question">Wie kommt es, dass die Gesamtzahl der aufgenommenen Hunde höher ist als die aktuelle Belegung des Tierheims?</p>
             </div>
 
             <figure class="chart-card chart-card--orange">
@@ -300,9 +301,18 @@
                         Aufnahmen: seit Start
                     </p>
                 </div>
-                <label class="small" for="hard">Anteil Hunde, die lange bleiben: <b id="hard-value">0 %</b></label>
-                <input type="range" id="hard" min="0" max="50" step="5" value="0">
-                <p class="small">Helle Hunde gehen schnell, dunkle bleiben lange. Vereinfachte Illustration ohne echte Daten.</p>
+                <div class="sim-control">
+                    <p class="sim-legend">
+                        <span class="dot dot--fast"></span> findet schnell ein Zuhause
+                        <span class="dot dot--slow"></span> bleibt lange im Heim
+                    </p>
+                    <p class="hard-label">Wie viele Hunde bleiben lange? <b id="hard-value">0 %</b></p>
+                    <!-- Anzeige statt Regler: der Wert folgt der Geschichte -->
+                    <div class="hard-bar" aria-hidden="true"><span id="hard-fill"></span></div>
+                    <p class="range-labels"><span>keiner</span><span>jeder zweite</span></p>
+                    <p class="sim-text" id="hard-text">Alle finden schnell ein Zuhause. Das Heim bleibt fast leer, obwohl laufend Hunde ankommen.</p>
+                    <p class="small">Vereinfachte Illustration ohne echte Daten.</p>
+                </div>
             </div>
 
             <div class="steps">
@@ -319,7 +329,7 @@
                     <p class="info-card">Jetzt bleiben mehr Hunde lange: alte, kranke oder schwierige. Das Heim füllt sich, obwohl kaum mehr Hunde ankommen.</p>
                 </div>
                 <div class="step" data-hard="35" data-mark="beide">
-                    <p class="info-card">Ein kleinerer Bestand heisst also nicht weniger Arbeit. Entscheidend ist, wie lange ein Hund bleibt. Genau diese Zahl fehlt in beiden Statistiken. Probieren Sie den Regler selbst aus.</p>
+                    <p class="info-card">Ein kleinerer Bestand heisst also nicht weniger Arbeit. Entscheidend ist, wie lange ein Hund bleibt. Genau diese Zahl fehlt in beiden Statistiken.</p>
                 </div>
             </div>
         </div>
@@ -450,8 +460,8 @@
                     <ul>
                         <li>Pro Jahr der Dezember-Wert</li>
                         <li>Veränderung: (Wert − Wert 2018) ÷ Wert 2018</li>
-                        <li>Hunde pro Heim: 2'156 ÷ 42 = 51 (2018), 1'288 ÷ 91 = 14 (2025)</li>
-                        <li>STS 2023: 1'826 + 12 = 1'838</li>
+                        <li>Hunde pro Heim: 2’156 ÷ 42 = 51 (2018), 1’288 ÷ 91 = 14 (2025)</li>
+                        <li>STS 2023: 1’826 + 12 = 1’838</li>
                     </ul>
                 </div>
                 <div class="method-card">

@@ -23,6 +23,10 @@ const STS = {
 
 const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Schmaler Bildschirm (Handy): Grafiken mit kürzeren Beschriftungen
+const isSmall = () => window.innerWidth < 600;
+const shortYear = (year) => isSmall() ? `’${String(year).slice(2)}` : String(year);
+
 
 /* --- Hilfsfunktionen --- */
 async function loadData(url) {
@@ -95,7 +99,7 @@ const pointLabels = {
     afterDatasetsDraw(chart, args, options) {
         const ctx = chart.ctx;
         ctx.save();
-        ctx.font = 'bold 13px Roboto, sans-serif';
+        ctx.font = `bold ${isSmall() ? 11 : 13}px Roboto, sans-serif`;
 
         for (const label of options.labels ?? []) {
             const point = chart.getDatasetMeta(label.datasetIndex ?? 0).data[label.index];
@@ -205,7 +209,7 @@ let realChange = -40;   // Veränderung der Heimhunde seit 2018, für die Schät
 let tipp = null;        // Tipp aus der Schätzfrage
 
 
-/* --- Grafik 1: Der Widerspruch (Veränderung seit 2018 in Prozent) --- */
+/* --- Grafik 1: Der Widerspruch (Veränderung seit 2018 in %) --- */
 let highlight = 'beide';
 
 function lineColor(color, key) {
@@ -246,7 +250,7 @@ function createWiderspruchChart() {
         type: 'line',
         data: { labels: rows2018.map(row => row.year), datasets: datasets },
         options: {
-            layout: { padding: { top: 16, right: 60 } },
+            layout: { padding: { top: 16, right: isSmall() ? 46 : 60 } },
             plugins: {
                 pointLabels: { labels: labels },
                 tooltip: {
@@ -254,8 +258,8 @@ function createWiderspruchChart() {
                 },
             },
             scales: {
-                x: { grid: { display: false }, ticks: { maxRotation: 0 } },
-                y: yAxis(-50, 20, 10, (value) => value === 0 ? 'Stand 2018' : formatPercent(value)),
+                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: function (value) { return shortYear(this.getLabelForValue(value)); } } },
+                y: yAxis(-50, 20, 10, (value) => value === 0 ? (isSmall() ? '2018' : 'Stand 2018') : formatPercent(value)),
             },
         },
     });
@@ -311,13 +315,14 @@ function createHeimeChart() {
                 pointLabels: {
                     labels: [
                         ...values.map((value, index) => ({ index: index, text: String(value), position: 'above' })),
-                        { index: 0, text: 'AMICUS-Start', position: 'high', color: COLORS.peach },
+                        // auf dem Handy zu eng: dort erklären die Schilder unter der Grafik den AMICUS-Start
+                        ...(isSmall() ? [] : [{ index: 0, text: 'AMICUS-Start', position: 'high', color: COLORS.peach }]),
                     ],
                 },
                 tooltip: { callbacks: { label: (context) => `${context.parsed.y} Tierheime` } },
             },
             scales: {
-                x: { grid: { display: false } },
+                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: function (value) { return shortYear(this.getLabelForValue(value)); } } },
                 y: yAxis(0, 100, 25),
             },
         },
@@ -342,7 +347,8 @@ startButtons.forEach(button => button.addEventListener('click', () => {
 /* --- Grafik 3: Die Auflösung (Aufnahmen STS vs. Bestand) --- */
 function createStsChart() {
     const bestand = rows2018[rows2018.length - 1].total_dogs_shelter;
-    const labels = [...STS.labels, 'Bestand Dez. 2025'];
+    const small = isSmall();
+    const labels = [...STS.labels, small ? 'Bestand' : 'Bestand Dez. 2025'];
     const rest = STS.total.map((total, index) => STS.verzicht[index] ? total - STS.verzicht[index] : null);
 
     return new Chart(document.getElementById('chart-sts'), {
@@ -351,17 +357,22 @@ function createStsChart() {
             labels: labels,
             datasets: [
                 { label: 'Freiwillig abgegeben', data: [...STS.verzicht, null], backgroundColor: COLORS.cream },
-                { label: 'Findel- und beschlagnahmte Hunde', data: [...rest, null], backgroundColor: COLORS.peach },
-                { label: 'Aufnahmen, Aufteilung offen', data: [null, null, STS.total[2], null], backgroundColor: 'rgba(243, 239, 231, 0.4)' },
-                { label: 'Bestand in allen Heimen', data: [null, null, null, bestand], backgroundColor: COLORS.bordeaux },
+                { label: small ? 'Findel-/beschlagnahmte Hunde' : 'Findel- und beschlagnahmte Hunde', data: [...rest, null], backgroundColor: COLORS.peach },
+                { label: small ? 'Aufteilung offen' : 'Aufnahmen, Aufteilung offen', data: [null, null, STS.total[2], null], backgroundColor: 'rgba(243, 239, 231, 0.4)' },
+                { label: small ? 'Bestand Dez. 2025, alle Heime' : 'Bestand in allen Heimen', data: [null, null, null, bestand], backgroundColor: COLORS.bordeaux },
             ],
         },
         options: {
             indexAxis: 'y',
-            layout: { padding: { right: 50 } },
+            layout: { padding: { right: small ? 44 : 50 } },
             interaction: { mode: 'nearest', intersect: true },
             plugins: {
-                legend: { display: true, position: 'bottom', labels: { boxWidth: 12, color: COLORS.cream } },
+                legend: {
+                    display: true,
+                    position: 'bottom',
+                    align: 'start',   // Legende linksbündig
+                    labels: { boxWidth: 12, boxHeight: 12, padding: 10, color: COLORS.cream, font: { size: small ? 12 : 13 } },
+                },
                 pointLabels: {
                     labels: [
                         { datasetIndex: 1, index: 0, text: formatNumber(STS.total[0]), position: 'right' },
@@ -404,7 +415,7 @@ document.getElementById('guess-button').addEventListener('click', (event) => {
     pinReal.style.left = pinPosition(realChange);
 
     const difference = Math.abs(tipp - realChange);
-    const fact = `Die Zahl der Heimhunde ist um rund ${Math.abs(realChange)} Prozent gesunken, obwohl es im Land mehr Hunde gibt.`;
+    const fact = `Die Zahl der Heimhunde ist um rund ${Math.abs(realChange)} % gesunken, obwohl es im Land mehr Hunde gibt.`;
     setText('guess-result', difference === 0
         ? `Genau getroffen! ${fact}`
         : `Sie lagen ${difference} Prozentpunkte ${tipp > realChange ? 'zu hoch' : 'zu tief'}. ${fact}`);
@@ -478,6 +489,23 @@ function updateNav() {
     }
 }
 
+// Burger-Menü (Handy): öffnen, schliessen, nach Klick auf ein Kapitel zu
+const menuButton = document.getElementById('menu-button');
+
+function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', open);
+    menuButton.setAttribute('aria-label', open ? 'Kapitel schliessen' : 'Kapitel öffnen');
+    if (open) updateNav();
+}
+
+menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target) && !menuButton.contains(event.target)) setMenu(false);
+});
+
 window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
 updateNav();
@@ -495,44 +523,210 @@ function buildTrail() {
     trail.innerHTML = '';
     paws = [];
 
-    // Kästen (Grafiken, Karten, Fotos): dort soll keine Pfote liegen
-    const boxes = [...document.querySelectorAll('.chart-card, .info-card, .list-card, details, .polaroids, .sim, .button')]
-        .map(box => {
-            const r = box.getBoundingClientRect();
-            return { left: r.left - 24, right: r.right + 24, top: r.top + window.scrollY - 24, bottom: r.bottom + window.scrollY + 24 };
-        });
+    const pageY = (rect) => rect.top + window.scrollY;
 
-    // Breite des Inhalts (wie .container)
-    const edge = Math.max(16, (width - 1120) / 2 + 32);
+    // Die Spur beginnt beim Knopf "Folge der Spur" und endet vor dem Footer
+    const startButton = document.querySelector('.hero .button').getBoundingClientRect();
+    const startX = startButton.left + startButton.width / 2;
+    const startY = pageY(startButton) + startButton.height + 40;
+    const endY = pageY(document.querySelector('footer').getBoundingClientRect()) - 30;
 
-    // Freier Platz auf dieser Höhe: der breiteste Bereich ohne Kasten, also meist die Textspalte
-    function freeSpace(y) {
-        let parts = [[edge, width - edge]];
-        boxes.filter(b => y > b.top && y < b.bottom).forEach(b => {
-            parts = parts.flatMap(([from, to]) => [[from, Math.min(to, b.left)], [Math.max(from, b.right), to]])
-                .filter(([from, to]) => to - from > 0);
+    // Alles, worüber keine Pfote laufen soll: Text, Grafiken, Karten, Fotos
+    const selector = 'main p, main h1, main h2, main h3, main li, main label, main figure, main details, '
+        + 'main .info-card, main .list-card, main .method-card, main .hero-numbers, main .polaroids, main .button, main .sim';
+    const pad = 22;
+    const scrolly = document.querySelector('.scrolly');
+    const stepsBox = scrolly.querySelector('.steps').getBoundingClientRect();
+    const simBox = scrolly.querySelector('.sim').getBoundingClientRect();
+    const besideEachOther = simBox.left > stepsBox.right;   // Computer: Karten links, Simulation rechts
+
+    // Text zählt Zeile für Zeile (nur so breit wie der Text wirklich ist), Kästen als Ganzes
+    const isText = (element) => element.matches('p, h1, h2, h3, li, label') && !element.matches('.info-card');
+    const range = document.createRange();
+    const blocks = [];
+    document.querySelectorAll(selector).forEach(element => {
+        if (besideEachOther && scrolly.contains(element)) return;
+        if (isText(element) && element.closest('figure, .info-card, .list-card, details, .polaroids, .sim')) return;
+
+        let rects = [element.getBoundingClientRect()];
+        if (isText(element)) {
+            range.selectNodeContents(element);
+            rects = [...range.getClientRects()];
+        }
+        rects.forEach(r => {
+            if (r.width < 2) return;
+            const area = element.classList.contains('sim') ? element.parentElement.getBoundingClientRect() : r;
+            blocks.push({ left: r.left - pad, right: r.right + pad, top: pageY(area) - pad, bottom: pageY(area) + area.height + pad });
         });
-        return parts.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]))[0];
+    });
+
+    // Simulation: gerade nach unten durch die Mitte der Kartenspalte. Auf den Karten selbst keine Pfote.
+    const cards = [];
+    if (besideEachOther) {
+        const middle = stepsBox.left + stepsBox.width / 2;
+        const box = scrolly.getBoundingClientRect();
+        // links erst ab kurz vor der ersten Karte sperren, damit die Spur unter dem Titel in den Gang findet
+        const firstCard = scrolly.querySelector('.info-card').getBoundingClientRect();
+        blocks.push({ left: -1, right: middle - 30, top: pageY(firstCard) - 60, bottom: pageY(box) + box.height });
+        blocks.push({ left: middle + 30, right: width + 1, top: pageY(box), bottom: pageY(box) + box.height });
+        scrolly.querySelectorAll('.info-card').forEach(card => {
+            const r = card.getBoundingClientRect();
+            cards.push({ left: r.left - 16, right: r.right + 16, top: pageY(r) - 30, bottom: pageY(r) + r.height + 30 });
+        });
     }
 
-    for (let y = 600, i = 0; y < height - 200; y += 120, i++) {
-        const space = freeSpace(y);
-        if (!space || space[1] - space[0] < 80) continue;   // kein Platz: Pfote auslassen
+    // Raster: alle 70 px eine Reihe, alle 20 px eine Spalte
+    const rowGap = 70;
+    const colGap = 20;
+    const maxStep = 40;
+    const cols = [];
+    for (let x = 16; x < width - 16; x += colGap) cols.push(x);
+    const rows = [];
+    for (let y = startY; y < endY; y += rowGap) rows.push(y);
+    if (rows.length === 0) return;
 
-        // in einer sanften Welle durch den freien Bereich, abwechselnd links und rechts
-        const side = i % 2 ? 16 : -16;
-        const middle = (space[0] + space[1]) / 2;
-        const swing = (space[1] - space[0]) / 2 - 40;
-        const x = middle + Math.sin(y / 500) * swing * 0.7 + side;
+    const isFree = (x, y) => !blocks.some(b => x > b.left && x < b.right && y > b.top && y < b.bottom);
+    const free = rows.map(y => cols.map(x => isFree(x, y)));
+    const clearance = free.map(row => row.map((isOpen, c) => {
+        if (!isOpen) return 0;
+        let left = c;
+        while (left > 0 && row[left - 1]) left--;
+        let right = c;
+        while (right < row.length - 1 && row[right + 1]) right++;
+        return Math.min(c - left, right - c) * colGap;
+    }));
+    // Zwischen zwei Reihen an drei Höhen prüfen, damit ein Querweg nie über Text führt
+    const blockedBetween = rows.map(y => {
+        let count = 0;
+        return cols.map(x => (count += [0.25, 0.5, 0.75].every(f => isFree(x, y - rowGap * f)) ? 0 : 1));
+    });
+    const clearBetween = (r, a, b) => {
+        const [from, to] = a < b ? [a, b] : [b, a];
+        return blockedBetween[r][to] - (from > 0 ? blockedBetween[r][from - 1] : 0) === 0;
+    };
+
+    const wave = (y) => width / 2 + Math.sin(y / 600) * width * 0.42;
+    const contentLeft = Math.max(0, (width - 1120) / 2);
+    const inMargin = (x) => x < contentLeft + 20 || x > width - contentLeft - 20;
+
+    // Weg suchen. Zustand: Spalte + letzte Richtung (0 links, 1 gerade, 2 rechts).
+    // Ein Richtungswechsel links ↔ rechts kostet viel: so gibt es Bögen statt Zickzack.
+    const cost = rows.map(() => cols.map(() => [Infinity, Infinity, Infinity]));
+    const parent = rows.map(() => cols.map(() => [null, null, null]));
+
+    rows.forEach((y, r) => {
+        let bestPrevious = Infinity;
+        if (r > 0) cost[r - 1].forEach(states => states.forEach(v => { if (v < bestPrevious) bestPrevious = v; }));
+
+        cols.forEach((x, c) => {
+            if (!free[r][c]) return;
+            const here = Math.abs(x - wave(y)) * 0.4 + (inMargin(x) ? 400 : 0) + Math.max(0, 200 - clearance[r][c]) * 4;
+
+            if (r === 0) {
+                // erste Pfote möglichst direkt unter dem Knopf
+                cost[0][c][1] = Math.abs(x - startX) * 20 + here;
+                return;
+            }
+
+            for (let p = Math.max(0, c - maxStep); p <= Math.min(cols.length - 1, c + maxStep); p++) {
+                if (!clearBetween(r, p, c)) continue;
+                const move = Math.sign(c - p) + 1;
+                for (let d = 0; d < 3; d++) {
+                    const before = cost[r - 1][p][d];
+                    if (!isFinite(before)) continue;
+                    // gerade weiter: die letzte Richtung bleibt gemerkt
+                    const direction = move === 1 ? d : move;
+                    const turn = (d === 0 && move === 2) || (d === 2 && move === 0) ? 600 : 0;
+                    const value = before + Math.abs(c - p) * colGap * 0.3 + turn + here;
+                    if (value < cost[r][c][direction]) {
+                        cost[r][c][direction] = value;
+                        parent[r][c][direction] = [p, d];
+                    }
+                }
+            }
+            // Kein Weg von oben: Spur beginnt hier neu (sehr teuer, nur im Notfall)
+            if (cost[r][c].every(v => !isFinite(v))) {
+                cost[r][c][1] = (isFinite(bestPrevious) ? bestPrevious : 0) + 1e6 + here;
+            }
+        });
+    });
+
+    // Weg von unten nach oben zurückverfolgen
+    const bestIn = (r) => {
+        let min = Infinity;
+        let found = null;
+        cost[r].forEach((states, c) => states.forEach((v, d) => { if (v < min) { min = v; found = [c, d]; } }));
+        return found;
+    };
+    const path = [];
+    let state = null;
+    for (let r = rows.length - 1; r >= 0; r--) {
+        if (!state) state = bestIn(r);
+        if (!state) continue;
+        const [c, d] = state;
+        const from = parent[r][c][d];
+        path.unshift({ x: cols[c], y: rows[r], start: !from });
+        state = from;
+    }
+
+    // Weg glätten (gleitender Mittelwert), nur wo die geglättete Stelle frei ist
+    const smooth = path.map((point, index) => {
+        if (point.start) return point;
+        const near = path.slice(Math.max(0, index - 2), index + 3).filter(p => Math.abs(p.y - point.y) <= rowGap * 2);
+        const x = near.reduce((sum, p) => sum + p.x, 0) / near.length;
+        return isFree(x, point.y) ? { ...point, x: x } : point;
+    });
+
+    // Lange Querwege mit Zwischenschritten füllen
+    const steps = [];
+    smooth.forEach((point, index) => {
+        const before = index > 0 && !point.start ? smooth[index - 1] : null;
+        if (before) {
+            const parts = Math.max(1, Math.ceil(Math.hypot(point.x - before.x, point.y - before.y) / 65));
+            for (let k = 1; k < parts; k++) {
+                steps.push({ x: before.x + (point.x - before.x) * k / parts, y: before.y + (point.y - before.y) * k / parts, start: false });
+            }
+        }
+        steps.push(point);
+    });
+
+    // Etwas Abstand zwischen den Pfoten: nur etwa alle 110 px eine Pfote
+    const spaced = [];
+    let walked = 0;
+    steps.forEach((point, index) => {
+        const before = index > 0 && !point.start ? steps[index - 1] : null;
+        walked += before ? Math.hypot(point.x - before.x, point.y - before.y) : Infinity;
+        if (walked >= 105) {
+            spaced.push({ ...point, start: point.start || walked === Infinity });
+            walked = 0;
+        }
+    });
+
+    // Pfoten setzen: in Laufrichtung gedreht, linker und rechter Fuss leicht versetzt
+    spaced.forEach((point, index) => {
+        const next = spaced[index + 1] && !spaced[index + 1].start ? spaced[index + 1] : null;
+        const before = index > 0 && !point.start ? spaced[index - 1] : null;
+        const dx = next ? next.x - point.x : before ? point.x - before.x : 0;
+        const dy = next ? next.y - point.y : before ? point.y - before.y : 1;
+        const length = Math.hypot(dx, dy) || 1;
+        const side = index % 2 ? 1 : -1;
+
+        const x = point.x + (-dy / length) * side * 6;
+        const y = point.y + (dx / length) * side * 6;
+        const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+
+        const onText = blocks.some(b => x > b.left + 16 && x < b.right - 16 && y > b.top + 16 && y < b.bottom - 16);
+        const onCard = cards.some(b => x > b.left && x < b.right && y > b.top && y < b.bottom);
+        if (onText || onCard) return;
 
         const paw = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         paw.innerHTML = '<use href="#paw"/>';
         paw.style.left = `${x}px`;
         paw.style.top = `${y}px`;
-        paw.style.setProperty('--r', `${180 + Math.cos(y / 500) * 30 + side / 2}deg`);
+        paw.style.setProperty('--r', `${angle}deg`);
         trail.appendChild(paw);
         paws.push({ element: paw, y: y });
-    }
+    });
 
     updateTrail();
 }
@@ -561,7 +755,7 @@ new ResizeObserver(() => {
 /* --- Simulation: ein Tierheim im Zeitraffer --- */
 const canvas = document.getElementById('sim');
 const ctx = canvas.getContext('2d');
-const hardInput = document.getElementById('hard');
+let hardValue = 0;   // Anteil Hunde, die lange bleiben (stellen die Textkarten ein)
 
 let dogs = [];
 let arrivals = 0;
@@ -598,7 +792,7 @@ function drawDog(x, y, size, fur, ear) {
 
 function addDog() {
     const shelter = shelterBox();
-    const staysLong = Math.random() * 100 < Number(hardInput.value);
+    const staysLong = Math.random() * 100 < hardValue;
 
     dogs.push({
         x: -12,
@@ -649,11 +843,11 @@ function drawSimulation() {
     ctx.strokeRect(shelter.x, shelter.y, shelter.width, shelter.height);
 
     ctx.fillStyle = COLORS.brown;
-    ctx.font = 'bold 13px Roboto, sans-serif';
+    ctx.font = `bold ${isSmall() ? 11 : 13}px Roboto, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('Ankunft', shelter.x / 2, 26);
     ctx.fillText('Tierheim', shelter.x + shelter.width / 2, 26);
-    ctx.fillText('Neues Zuhause', shelter.x + shelter.width + (shelter.canvasWidth - shelter.x - shelter.width) / 2, 26);
+    ctx.fillText(isSmall() ? 'Zuhause' : 'Neues Zuhause', shelter.x + shelter.width + (shelter.canvasWidth - shelter.x - shelter.width) / 2, 26);
 
     dogs.forEach(dog => {
         if (dog.staysLong) drawDog(dog.x, dog.y, 11, COLORS.brown, COLORS.bordeaux);
@@ -689,11 +883,19 @@ requestAnimationFrame(frame);
 new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(canvas);
 
 function setHard(value) {
-    hardInput.value = value;
+    hardValue = Number(value);
+    document.getElementById('hard-fill').style.width = `${hardValue / 50 * 100}%`;   // 50 % = ganzer Balken
     setText('hard-value', `${value} %`);
+
+    // Was man gerade sieht, in einem Satz
+    const v = Number(value);
+    let text = 'Alle finden schnell ein Zuhause. Das Heim bleibt fast leer, obwohl laufend Hunde ankommen.';
+    if (v > 0) text = 'Nur wenige bleiben lange. Das Heim bleibt ziemlich leer.';
+    if (v >= 20) text = 'Mehr Hunde bleiben lange. Das Heim füllt sich, obwohl nicht mehr Hunde ankommen.';
+    if (v >= 35) text = 'Viele bleiben lange. Die Hunde stauen sich im Heim, obwohl gleich viele ankommen wie vorher.';
+    setText('hard-text', text);
 }
 
-hardInput.addEventListener('input', () => setHard(hardInput.value));
 
 const steps = document.querySelectorAll('.step');
 
@@ -795,12 +997,24 @@ function setupPolaroids(stack, images) {
         }, REDUCE_MOTION ? 0 : 500);
     }
 
+    // Handy: alle 10 Sekunden automatisch der nächste Hund
+    const small = matchMedia('(max-width: 860px)');
+    let timer;
+    function restartTimer() {
+        clearInterval(timer);
+        if (small.matches && !REDUCE_MOTION) timer = setInterval(() => turn('vor'), 10000);
+    }
+    restartTimer();
+    small.addEventListener('change', restartTimer);
+
     stack.addEventListener('click', (event) => {
         const clicked = event.target.closest('.polaroid');
         turn(clicked === card.left ? 'zurück' : 'vor');
+        restartTimer();
     });
 
     stack.addEventListener('keydown', (event) => {
+        restartTimer();
         if (event.key === 'ArrowLeft') turn('zurück');
         if (event.key === 'ArrowRight' || event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
@@ -835,6 +1049,15 @@ function updateToTop() {
 }
 window.addEventListener('scroll', updateToTop, { passive: true });
 updateToTop();
+
+let wasSmall = isSmall();
+window.addEventListener('resize', () => {
+    if (isSmall() === wasSmall) return;
+    wasSmall = isSmall();
+    if (Chart.getChart('chart-widerspruch')) drawChart('chart-widerspruch', createWiderspruchChart);
+    if (Chart.getChart('chart-heime')) drawChart('chart-heime', createHeimeChart);
+    if (Chart.getChart('chart-sts')) drawChart('chart-sts', createStsChart);
+});
 
 setupChart('chart-widerspruch', createWiderspruchChart);
 setupChart('chart-heime', createHeimeChart);
