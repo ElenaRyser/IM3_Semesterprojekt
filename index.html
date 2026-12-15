@@ -10,10 +10,10 @@
           content="Datenrecherche 2016–2025: Warum in Schweizer Tierheimen weniger Hunde registriert sind und die Heime trotzdem am Limit arbeiten.">
 
     <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/style.css?v=63">
+    <link rel="stylesheet" href="css/style.css?v=64">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script src="js/script.js?v=63" type="module"></script>
+    <script src="js/script.js?v=64" type="module"></script>
 </head>
 <body>
 
@@ -197,7 +197,8 @@
                 <figcaption class="chart-source">
                     Quelle: <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Identitas, Hunde in Tierheimen</a>
                     und <a href="https://tierstatistik.identitas.ch/de/">Hunde Schweiz</a>, jeweils Dezember-Wert.
-                    Veränderung = (Wert − Wert 2018) ÷ Wert 2018.
+                    Veränderung = (Wert − Wert 2018) ÷ Wert 2018. Startjahr 2018: zwei Jahre nach dem Start
+                    von AMICUS (1.1.2016), damit die Anfangsphase der Datenbank nicht mitzählt.
                 </figcaption>
             </figure>
         </div>
@@ -281,6 +282,11 @@
                     1’009 Hunde wurden freiwillig abgegeben, 2023 waren es 865. Das sind
                     17 % mehr.<sup><a href="#q10">10</a></sup>
                 </p>
+                <p>
+                    Über mehrere Jahre betrachtet sind auch die Aufnahmen gesunken: vom Höchststand
+                    2022 mit 2’041 Hunden auf 1’696 im Jahr 2025, rund 17 % weniger.<sup><a href="#q10">10</a></sup>
+                    Der Bestand ist mit rund 40 % aber deutlich stärker zurückgegangen.
+                </p>
                 <p class="big-number big-number--orange"><span>Freiwillig abgegebene Hunde 2024</span><strong>+17 %</strong><span>1’009 statt 865 im Vorjahr</span></p>
                 <p>
                     Ein entlaufener Hund kann schnell zu seinen Besitzerinnen und Besitzern zurück: 2024 ging fast
@@ -296,7 +302,7 @@
                 <p class="chart-label">Aufgenommene Hunde in STS-Heimen pro Jahr</p>
                 <div class="chart-box">
                     <canvas id="chart-sts" role="img"
-                            aria-label="Balkendiagramm: 2023 rund 1’838 Hunde aufgenommen, davon 865 abgegeben. 2024 1’826, davon 1’009 abgegeben. 2025 1’696, davon 851 abgegeben. Zum Vergleich: 1’288 Hunde in allen Heimen am Stichtag Dezember 2025."></canvas>
+                            aria-label="Balkendiagramm der Aufnahmen in STS-Heimen: 2020 1’988, 2021 2’012, 2022 2’041, 2023 1’838, 2024 1’826, 2025 1’696, jeweils mit dem Anteil freiwillig abgegebener Hunde. Zum Vergleich: 1’288 Hunde in allen Heimen am Stichtag Dezember 2025."></canvas>
                 </div>
                 <button class="replay" type="button" data-chart="chart-sts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Nochmals abspielen</button>
                 <figcaption class="chart-source">
@@ -355,7 +361,7 @@
                     <p class="info-card">Die meisten Hunde gehen weiterhin schnell. Bleiben aber mehr Hunde lange, etwa alte, kranke oder schwierige, füllt sich das Heim, obwohl kaum mehr Hunde ankommen.</p>
                 </div>
                 <div class="step" data-hard="35" data-mark="beide">
-                    <p class="info-card">Ein kleinerer Bestand heisst also nicht weniger Arbeit. Gesunken ist vor allem das Foto. Die Aufnahmen, also der Film, sind kaum zurückgegangen: In den STS-Heimen waren es 2023 1’838 Hunde, 2025 noch 1’696.<sup><a href="#q10">10</a></sup> Jeder davon muss gepflegt und vermittelt werden. Wie lange ein Hund bleibt, steht in keiner der beiden Statistiken.</p>
+                    <p class="info-card">Ein kleinerer Bestand heisst also nicht weniger Arbeit. Gesunken ist vor allem das Foto. Die Aufnahmen, also der Film, sind viel weniger stark gesunken: In den STS-Heimen waren es 2022 2’041 Hunde, 2025 noch 1’696, rund 17 % weniger.<sup><a href="#q10">10</a></sup> Jeder davon muss gepflegt und vermittelt werden. Wie lange ein Hund bleibt, steht in keiner der beiden Statistiken.</p>
                 </div>
             </div>
         </div>
@@ -426,7 +432,9 @@
                 weiterhin viele ankommen: 2025 waren es allein in den STS-Heimen 1’696 Hunde. Die meisten finden
                 schnell ein neues Zuhause. Wer aber alt, krank oder schwierig ist, bleibt
                 länger und belegt einen Platz. Die naheliegende Erklärung einer «Entlastung»
-                hält dem Datencheck deshalb nicht stand.
+                hält dem Datencheck deshalb nicht stand. Dass die Heime an ihre Kapazitätsgrenzen
+                stossen, sagt der Schweizer Tierschutz. Zur Zahl der Plätze gibt es keine
+                öffentlichen Daten.
             </p>
             <p class="statement statement--small" id="guess-echo" hidden></p>
 
@@ -436,7 +444,7 @@
                     <ul>
                         <li>Hunde in der Schweiz: rund +10 % seit 2018</li>
                         <li>Hunde im Tierheim am Stichtag: rund −40 % seit 2018</li>
-                        <li>Aufnahmen STS-Heime: 1’838 (2023), 1’826 (2024), 1’696 (2025)<sup><a href="#q10">10</a></sup></li>
+                        <li>Aufnahmen STS-Heime: 2’041 (2022) → 1’696 (2025), rund −17 %<sup><a href="#q10">10</a></sup></li>
                         <li>Abgegebene Hunde in STS-Heimen: 865 (2023), 1’009 (2024), 851 (2025)<sup><a href="#q10">10</a></sup></li>
                     </ul>
                 </div>
@@ -452,9 +460,9 @@
                 <div class="list-card">
                     <h3>Was das für die Heime heisst</h3>
                     <ul>
-                        <li>2024 wurden so viele Tiere abgegeben wie noch nie<sup><a href="#q2">2</a></sup></li>
+                        <li>2024 wurden so viele Tiere (alle Tierarten) abgegeben wie noch nie<sup><a href="#q2">2</a></sup></li>
                         <li>Alte, kranke und schwierige Hunde warten oft jahrelang<sup><a href="#q2">2</a></sup></li>
-                        <li>Auch 2025 stossen die Heime an ihre Kapazitätsgrenzen<sup><a href="#q5">5</a></sup></li>
+                        <li>Auch 2025 stossen die Heime laut Schweizer Tierschutz an ihre Kapazitätsgrenzen<sup><a href="#q5">5</a></sup></li>
                     </ul>
                 </div>
             </div>

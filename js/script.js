@@ -16,9 +16,9 @@ const REVEAL_DURATION = 2000;
 
 // Zahlen vom Schweizer Tierschutz, auf Anfrage erhalten (nicht im Endpunkt, darum hier fest)
 const STS = {
-    labels: ['2023', '2024', '2025'],
-    verzicht: [865, 1009, 851],           // freiwillig abgegeben (Verzichttiere)
-    total: [1838, 1826, 1696],            // alle Aufnahmen
+    labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+    verzicht: [901, 980, 982, 865, 1009, 851],       // freiwillig abgegeben (Verzichttiere)
+    total: [1988, 2012, 2041, 1838, 1826, 1696],     // alle Aufnahmen
 };
 
 const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -338,7 +338,7 @@ function createStsChart() {
             datasets: [
                 { label: 'Freiwillig abgegeben', data: [...STS.verzicht, null], backgroundColor: COLORS.cream },
                 { label: small ? 'Findel-/beschlagnahmte Hunde' : 'Findel- und beschlagnahmte Hunde', data: [...rest, null], backgroundColor: COLORS.peach },
-                { label: small ? 'Bestand Dez. 2025, alle Heime' : 'Bestand in allen Heimen', data: [null, null, null, bestand], backgroundColor: COLORS.bordeaux },
+                { label: small ? 'Bestand Dez. 2025, alle Heime' : 'Bestand in allen Heimen', data: [...STS.labels.map(() => null), bestand], backgroundColor: COLORS.bordeaux },
             ],
         },
         options: {
@@ -354,16 +354,14 @@ function createStsChart() {
                 },
                 pointLabels: {
                     labels: [
-                        { datasetIndex: 1, index: 0, text: formatNumber(STS.total[0]), position: 'right' },
-                        { datasetIndex: 1, index: 1, text: formatNumber(STS.total[1]), position: 'right' },
-                        { datasetIndex: 1, index: 2, text: formatNumber(STS.total[2]), position: 'right' },
-                        { datasetIndex: 2, index: 3, text: formatNumber(bestand), position: 'right' },
+                        ...STS.total.map((total, index) => ({ datasetIndex: 1, index: index, text: formatNumber(total), position: 'right' })),
+                        { datasetIndex: 2, index: STS.labels.length, text: formatNumber(bestand), position: 'right' },
                     ],
                 },
                 tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${formatNumber(context.parsed.x)}` } },
             },
             scales: {
-                x: { stacked: true, max: 2000, ticks: { callback: formatNumber }, grid: { color: COLORS.grid }, border: { display: false } },
+                x: { stacked: true, max: 2500, ticks: { stepSize: 500, callback: formatNumber }, grid: { color: COLORS.grid }, border: { display: false } },
                 y: { stacked: true, grid: { display: false } },
             },
         },

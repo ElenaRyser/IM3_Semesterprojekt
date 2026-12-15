@@ -834,6 +834,11 @@ sup a {
     margin: var(--s1) 0;
 }
 
+/* STS-Grafik: 7 Balken (2020–2025 und Bestand) plus Legende */
+.chart-card--orange .chart-box {
+    height: 420px;
+}
+
 .chart-source {
     margin-top: var(--s1);
     font-size: var(--fs-h4);
@@ -1379,7 +1384,7 @@ details p {
 
     /* Grafik mit Legende braucht mehr Höhe */
     .chart-card--orange .chart-box {
-        height: 340px;
+        height: 400px;
     }
 
     .scrolly .sim {
