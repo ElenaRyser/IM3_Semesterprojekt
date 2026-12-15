@@ -20,6 +20,10 @@ Kurze Beschreibung des Projekts mit folgenden Themen:
 **Semesterprojekt — Interaktive Medien III (IM3)**  
 _FH Graubünden (FHGR)_
 
+- **Website:** https://im3-projekt.otiwovuw.myhostpoint.ch/index.html
+- **Daten:** [Identitas AG, Tierstatistik (Open Data)](https://tierstatistik.identitas.ch/de/)
+- **API:** [Dog CEO API](https://dog.ceo/dog-api/)
+
 ---
 
 ## Projektübersicht
@@ -33,13 +37,12 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 
 **Fragestellung:** Wie hat sich das Verhältnis zwischen der allgemeinen Hundepopulation in der Schweiz, der physischen Tierheim-Infrastruktur und dem tatsächlichen Belegungsdruck in den Tierheimen zwischen 2018 und 2025 entwickelt?
 
-1. **Prolog – Der Mythos vom überfüllten Zwinger:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime.
-2. **Hunde-Fieber – Die Schweiz im Hunde-Fieber:** Entwicklung der registrierten Hunde in der Schweiz. Seit 2018 ist die Zahl um rund 10 % gestiegen; seit 2023 flacht die Kurve ab.
-3. **Im Tierheim – Die Welle, die nie kam:** Entwicklung der Hunde in Schweizer Tierheimen. Seit dem Höchststand Ende 2017 sinkt die Zahl fast ununterbrochen.
-4. **Das Paradoxon, Teil 1 – Draussen mehr Hunde. Drinnen weniger.:** Gegenüberstellung der Entwicklung seit 2018: rund 10 % mehr Hunde im Land und rund 40 % weniger Hunde im Tierheim.
-5. **Die Karte – Und trotzdem immer mehr Heime:** Entwicklung der registrierten Tierheime: von 11 im Jahr 2018 auf 91 Ende 2025.
-6. **Paradoxon, Teil 2 – Aus 51 Hunden pro Heim werden 14:** Vergleich der durchschnittlichen Zahl von Hunden pro Tierheim: 51 im Jahr 2018 und 14 im Jahr 2025.
-7. **Fazit:** Zusammenfassung der Ergebnisse und Einordnung der offenen Fragen.
+1. **Prolog – Das Bild im Kopf:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime und Medienberichte nach der Pandemie. Eine Schätzfrage: Wie hat sich die Zahl der Hunde in Schweizer Tierheimen seit 2018 verändert?
+2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 502’000 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
+3. **Kapitel 2 – Die falsche Spur:** Die Zahl der registrierten Tierheime stieg von 11 (2016) auf 91 (2025). Die Statistik beginnt aber erst mit der Hundedatenbank AMICUS am 1.1.2016. Der Anstieg zeigt deshalb vor allem, wie die Heime nach und nach erfasst wurden. Ab 2018 gerechnet schrumpft er von +727 % auf +117 %. Auch «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist darum kein Beleg für Entlastung.
+4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht weniger Arbeit bedeutet.
+5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, entspannt hat sich die Lage dadurch nicht.
+6. **Fazit – Der Zwinger ist leerer, aber nicht leichter:** Was die Daten zeigen, was sie nicht zeigen und was das für die Heime heisst.
 
 Die Website ist als fortlaufende Data Story aufgebaut. Sie kombiniert Texte, Kennzahlen und Diagramme. Einzelne Animationen können erneut abgespielt werden.
 
@@ -59,11 +62,13 @@ Eine weitere Herausforderung war das Zusammenspiel von Frontend und Backend. Die
 - **Datenaufbereitung:** Wir haben gelernt, dass Rohdaten nicht automatisch in der Form vorliegen, die das Frontend benötigt. Die Struktur und das Format müssen zum jeweiligen Verwendungszweck passen.
 - **Frontend und Backend verbinden:** Das Projekt hat gezeigt, wie wichtig ein gemeinsames Verständnis der Datenstruktur ist, damit die Daten im Frontend korrekt visualisiert werden.
 - **Selbstständiges Problemlösen:** Weil nicht alle Schritte im Unterricht für uns direkt nachvollziehbar waren, mussten wir vieles selbstständig recherchieren, testen und nacharbeiten. Hier haben wir viel mit KI gearbeitet, die uns Schritt für Schritt den Prozess geschrieben und erklärt hat, sodass wir unseren Code auch verstehen.
-- **Kommunikation im Team und Zusammenarbeit:** DEine regelmässige Kommunikation war entscheidend, um die Arbeit von Frontend und Backend aufeinander abzustimmen. 
+- **Kommunikation im Team und Zusammenarbeit:** Eine regelmässige Kommunikation war entscheidend, um die Arbeit von Frontend und Backend aufeinander abzustimmen. 
 Wir informierten uns gegenseitig über unsere aktuellen Arbeitsschritte und den Projektstand, sodass alle Beteiligten wussten, woran die anderen arbeiteten. 
 Durch gegenseitiges Feedback konnten wir Unklarheiten frühzeitig klären, unsere Arbeit vereinheitlichen und das Projekt laufend verbessern. Rückblickend ist uns die Zusammenarbeit gut gelungen, wodurch die einzelnen Bestandteile zu einem stimmigen Gesamtergebnis zusammengeführt werden konnten.
 
 ### Fazit
+
+Die Recherche zeigt: Weniger Hunde im Tierheim bedeuten nicht weniger Arbeit. Die naheliegende Erklärung einer «Entlastung» hält dem Datencheck nicht stand, weil der Bestand nur einen Stichtag zeigt, die Aufnahmen hoch bleiben und schwer vermittelbare Hunde länger bleiben.
 
 Spurensuche verbindet Datenaufbereitung, Webentwicklung und Storytelling. Während der Arbeit haben wir uns sowohl mit der technischen Verarbeitung der Daten als auch mit ihrer verständlichen Darstellung auseinandergesetzt. Besonders deutlich wurde, dass ein funktionierendes Datenprojekt nicht nur aus einzelnen technischen Komponenten besteht: Entscheidend ist auch, dass die Daten, die Geschichte und die Gestaltung zusammenpassen. Die Zusammenarbeit und die selbstständige Nachbearbeitung waren wichtige Bestandteile unseres Lernprozesses.
 
@@ -78,7 +83,9 @@ Für die Datenaufbereitung wurden folgende Dateien beziehungsweise Datenquellen 
 - `registered_dogs.csv` — Daten zu registrierten Hunden in der Schweiz.
 - `total_dogs_shelter.csv` — Daten zu Hunden in Tierheimen.
 - `animal_shelters.csv` — Daten zu registrierten Tierheimen.
+- **Schweizer Tierschutz STS** — Hundestatistik 2020–2025 (Aufnahmen, Verzicht-, Findel- und beschlagnahmte Hunde, Vermittlungen), auf Anfrage erhalten. Die Zahlen sind im JavaScript hinterlegt, da es dafür keine API gibt.
 - **Dog CEO API** — Quelle für zufällig geladene Hundebilder: https://dog.ceo/dog-api/
+- **Recherche** — Medienberichte und Merkblätter aus dem Quellenverzeichnis der Website (u. a. Blick, SRF, Plattform J, 20 Minuten, STS-Tierschutzstatistik 2024, Merkblatt zu AMICUS).
 
 Die Hundebilder dienen der visuellen Gestaltung und haben keinen direkten Zusammenhang mit den statistischen Daten.
 
@@ -219,6 +226,11 @@ Die folgenden Platzhalter können durch die eigenen Bilder ersetzt werden. Passe
 ## Wichtige Hinweise zur Interpretation
 
 Die Website stellt Entwicklungen anhand der verfügbaren Daten dar. Die dargestellten Zahlen zeigen zunächst, wie sich die erfassten Werte über die Zeit verändern. Aus diesen Zahlen allein lässt sich nicht automatisch erklären, weshalb sich eine Entwicklung verändert hat oder welche Ursachen dahinterstehen. Die Interpretation sollte deshalb bei den tatsächlich erhobenen und dargestellten Daten bleiben.
+Dabei gelten folgende Grenzen:
+
+AMICUS gibt es erst seit dem 1.1.2016, frühere Jahre fehlen.
+Identitas zählt alle Heime, der STS nur die Heime seiner Sektionen (2025: 66).
+Zur Aufenthaltsdauer der Hunde und zur Zahl der Plätze pro Heim gibt es keine Daten.
 
 ---
 
@@ -226,7 +238,8 @@ Die Website stellt Entwicklungen anhand der verfügbaren Daten dar. Die dargeste
 
 **Projekt:** Spurensuche  
 **Studiengang:** Multimedia Production, FHGR  
-**Studenten:** Frontend: Lea Kamber, Catia Mata Guerreiro & Backend: Elena Ryser, Cenia Revel
+**Frontend:** Lea Kamber, Catia Guerreiro 
+**Backend:** Elena Ryser, Cenia Revel
 **Modul:** Interaktive Medien III (IM3)
 
 <!-- Falls gewünscht ergänzen: Teammitglieder, Semester, Projekt-URL und GitHub-Repository -->

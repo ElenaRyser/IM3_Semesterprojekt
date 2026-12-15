@@ -14,11 +14,11 @@ const COLORS = {
 
 const REVEAL_DURATION = 2000;
 
-// Zahlen vom Schweizer Tierschutz (nicht im Endpunkt, darum hier fest)
+// Zahlen vom Schweizer Tierschutz, auf Anfrage erhalten (nicht im Endpunkt, darum hier fest)
 const STS = {
     labels: ['2023', '2024', '2025'],
-    verzicht: [865, 1009, null],          // freiwillig abgegeben
-    total: [1838, 1826, 1696],            // alle Aufnahmen (2023: 1826 + 12)
+    verzicht: [865, 1009, 851],           // freiwillig abgegeben (Verzichttiere)
+    total: [1838, 1826, 1696],            // alle Aufnahmen
 };
 
 const REDUCE_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -211,12 +211,6 @@ let tipp = null;        // Tipp aus der Schätzfrage
 
 
 /* --- Grafik 1: Der Widerspruch (Veränderung seit 2018 in %) --- */
-let highlight = 'beide';
-
-function lineColor(color, key) {
-    return highlight === 'beide' || highlight === key ? color : 'rgba(243, 239, 231, 0.15)';
-}
-
 function createWiderspruchChart() {
     const base = rows2018[0];
     const lastIndex = rows2018.length - 1;
@@ -230,8 +224,8 @@ function createWiderspruchChart() {
 
     /** @type {Object[]} */
     const datasets = [
-        { label: 'Hunde in der Schweiz', key: 'land', data: land, borderColor: lineColor(COLORS.peach, 'land'), backgroundColor: COLORS.peach },
-        { label: 'Hunde im Tierheim', key: 'heim', data: heim, borderColor: lineColor(COLORS.cream, 'heim'), backgroundColor: COLORS.cream },
+        { label: 'Hunde in der Schweiz', data: land, borderColor: COLORS.peach, backgroundColor: COLORS.peach },
+        { label: 'Hunde im Tierheim', data: heim, borderColor: COLORS.cream, backgroundColor: COLORS.cream },
     ].map(dataset => ({ ...dataset, borderWidth: 3, tension: 0.3, pointRadius: 3 }));
 
     if (tipp !== null) {
@@ -265,21 +259,6 @@ function createWiderspruchChart() {
         },
     });
 }
-
-const lineButtons = document.querySelectorAll('[data-line]');
-
-lineButtons.forEach(button => button.addEventListener('click', () => {
-    highlight = button.dataset.line;
-    pressButton(lineButtons, button);
-
-    const chart = Chart.getChart('chart-widerspruch');
-    if (!chart) return;
-
-    chart.data.datasets[0].borderColor = lineColor(COLORS.peach, 'land');
-    chart.data.datasets[1].borderColor = lineColor(COLORS.cream, 'heim');
-    chart.update('none');
-}));
-
 
 /* --- Grafik 2: Die falsche Spur (Tierheime pro Jahr) --- */
 let startYear = 2016;
@@ -350,7 +329,7 @@ function createStsChart() {
     const bestand = rows2018[rows2018.length - 1].total_dogs_shelter;
     const small = isSmall();
     const labels = [...STS.labels, small ? 'Bestand' : 'Bestand Dez. 2025'];
-    const rest = STS.total.map((total, index) => STS.verzicht[index] ? total - STS.verzicht[index] : null);
+    const rest = STS.total.map((total, index) => total - STS.verzicht[index]);
 
     return new Chart(document.getElementById('chart-sts'), {
         type: 'bar',
@@ -359,7 +338,6 @@ function createStsChart() {
             datasets: [
                 { label: 'Freiwillig abgegeben', data: [...STS.verzicht, null], backgroundColor: COLORS.cream },
                 { label: small ? 'Findel-/beschlagnahmte Hunde' : 'Findel- und beschlagnahmte Hunde', data: [...rest, null], backgroundColor: COLORS.peach },
-                { label: small ? 'Aufteilung offen' : 'Aufnahmen, Aufteilung offen', data: [null, null, STS.total[2], null], backgroundColor: 'rgba(243, 239, 231, 0.4)' },
                 { label: small ? 'Bestand Dez. 2025, alle Heime' : 'Bestand in allen Heimen', data: [null, null, null, bestand], backgroundColor: COLORS.bordeaux },
             ],
         },
@@ -378,14 +356,14 @@ function createStsChart() {
                     labels: [
                         { datasetIndex: 1, index: 0, text: formatNumber(STS.total[0]), position: 'right' },
                         { datasetIndex: 1, index: 1, text: formatNumber(STS.total[1]), position: 'right' },
-                        { datasetIndex: 2, index: 2, text: formatNumber(STS.total[2]), position: 'right' },
-                        { datasetIndex: 3, index: 3, text: formatNumber(bestand), position: 'right' },
+                        { datasetIndex: 1, index: 2, text: formatNumber(STS.total[2]), position: 'right' },
+                        { datasetIndex: 2, index: 3, text: formatNumber(bestand), position: 'right' },
                     ],
                 },
                 tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${formatNumber(context.parsed.x)}` } },
             },
             scales: {
-                x: { stacked: true, max: 2000, grid: { color: COLORS.grid }, border: { display: false } },
+                x: { stacked: true, max: 2000, ticks: { callback: formatNumber }, grid: { color: COLORS.grid }, border: { display: false } },
                 y: { stacked: true, grid: { display: false } },
             },
         },
@@ -471,6 +449,14 @@ function updateNav() {
         link.classList.toggle('is-active', index === activeIndex);
     });
 
+    // Kapitel im eingeklappten Kopf (Handy): Prolog, Kapitel 1 von 4 … Fazit
+    const last = navLinks.length - 1;
+    let label = 'Start';
+    if (activeIndex === 0) label = 'Prolog';
+    if (activeIndex > 0 && activeIndex < last) label = `Kapitel ${activeIndex} von ${last - 1}`;
+    if (activeIndex === last) label = 'Fazit';
+    document.getElementById('progress-label').textContent = label;
+
     if (activeIndex === -1) {
         navPill.classList.remove('is-visible');
         lastActiveIndex = -1;
@@ -534,7 +520,7 @@ function buildTrail() {
 
     // Alles, worüber keine Pfote laufen soll: Text, Grafiken, Karten, Fotos
     const selector = 'main p, main h1, main h2, main h3, main li, main label, main figure, main details, '
-        + 'main .info-card, main .list-card, main .method-card, main .hero-numbers, main .polaroids, main .button, main .sim';
+        + 'main .info-card, main .list-card, main .hero-numbers, main .polaroids, main .button, main .sim';
     const pad = 22;
     const scrolly = document.querySelector('.scrolly');
     const stepsBox = scrolly.querySelector('.steps').getBoundingClientRect();
@@ -691,7 +677,7 @@ function buildTrail() {
         steps.push(point);
     });
 
-    // Etwas Abstand zwischen den Pfoten: nur etwa alle 110 px eine Pfote
+    // Etwas Abstand zwischen den Pfoten: nur etwa alle 105 px eine Pfote
     const spaced = [];
     let walked = 0;
     steps.forEach((point, index) => {
@@ -1018,7 +1004,25 @@ function setupPolaroids(stack, images) {
         noteTimer = setTimeout(() => stack.parentElement.classList.remove('show-note'), 2000);
     }, { passive: true });
 
+    // Handy: nach links wischen = nächster Hund, nach rechts = vorheriger
+    let touchX = null;
+    let swiped = false;
+    stack.addEventListener('touchstart', (event) => { touchX = event.touches[0].clientX; }, { passive: true });
+    stack.addEventListener('touchend', (event) => {
+        if (touchX === null) return;
+        const dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) < 40) return;
+        swiped = true;   // der Klick danach soll nicht nochmals blättern
+        turn(dx < 0 ? 'vor' : 'zurück');
+        restartTimer();
+    });
+
     stack.addEventListener('click', (event) => {
+        if (swiped) {
+            swiped = false;
+            return;
+        }
         const clicked = event.target.closest('.polaroid');
         turn(clicked === card.left ? 'zurück' : 'vor');
         restartTimer();
@@ -1054,6 +1058,27 @@ try {
 }
 
 updateHeimeText();
+setText('kpi-aufnahmen', formatNumber(STS.total[STS.total.length - 1]));   // dieselbe Zahl wie in Grafik 3
+// Lesefortschritt (Handy): Anteil der Seite, der schon gelesen ist
+const progress = document.getElementById('progress');
+function updateProgress() {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty('--p', total > 0 ? Math.min(window.scrollY / total, 1) : 0);
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+// Kopf (Handy): beim Runterscrollen einklappen, beim Hochscrollen wieder zeigen
+let lastScroll = window.scrollY;
+window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastScroll) < 6) return;
+    const compact = y > 80 && y > lastScroll && !nav.classList.contains('is-open');
+    document.body.classList.toggle('is-compact', compact);
+    lastScroll = y;
+}, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
 const toTop = document.getElementById('to-top');
 function updateToTop() {
     toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight);

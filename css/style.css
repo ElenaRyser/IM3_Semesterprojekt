@@ -201,7 +201,6 @@ p {
 }
 
 .kicker,
-.hero-kicker,
 .info-card-label,
 .chart-label {
     margin-bottom: var(--s1);
@@ -277,12 +276,14 @@ sup a {
 /* Hinweis: Symbolbilder, keine Tierheimhunde */
 .polaroid-area {
     position: relative;
+    container-type: inline-size;   /* Fotos und Sprechblase richten sich nach der Spaltenbreite */
+    --stack-w: min(100cqw, 400px);
 }
 
 /* Hinweis als Sprechblase: erscheint, wenn man mit der Maus auf die Fotos geht */
 .polaroid-note {
     position: absolute;
-    top: 372px;   /* direkt unter den Fotos */
+    top: calc(var(--stack-w) * 0.6 + 132px);   /* direkt unter den Fotos */
     left: 50%;
     z-index: 5;
     width: max-content;
@@ -323,7 +324,7 @@ sup a {
 /* Handy und Tablet: dieselbe Blase, nach dem Antippen der Fotos kurz sichtbar (script.js setzt .show-note) */
 @media (max-width: 860px) {
     .polaroid-note {
-        top: 322px;   /* Fotos sind dort 330 px hoch */
+        top: 342px;   /* Fotos sind dort 350 px hoch */
         width: min(300px, 90vw);
     }
 }
@@ -346,7 +347,6 @@ sup a {
 }
 
 .cards--3 { grid-template-columns: repeat(3, 1fr); }
-.cards--4 { grid-template-columns: repeat(4, 1fr); }
 
 /* --- Abschnitte --- */
 .section {
@@ -376,15 +376,6 @@ sup a {
 .kicker--accent,
 .section--brown .kicker--accent {
     color: var(--orange-light);
-}
-
-.section--center {
-    text-align: center;
-}
-
-.section--center p {
-    margin-left: auto;
-    margin-right: auto;
 }
 
 /* --- Kopfzeile und Navigation --- */
@@ -538,12 +529,6 @@ sup a {
     margin-top: 40px;
 }
 
-.byline {
-    max-width: 38ch;
-    margin: 0;
-    opacity: 0.8;
-}
-
 .button .icon {
     width: 18px;
     height: 18px;
@@ -581,19 +566,13 @@ sup a {
     transform: translateY(2px);
 }
 
-.button-icon {
-    width: 18px;
-    height: 18px;
-    filter: brightness(0) invert(1);
-}
-
 /* --- Polaroids (Hundefotos) --- */
 .polaroids {
     position: relative;
     display: block;
     width: 100%;
-    max-width: 400px;
-    height: 380px;
+    width: var(--stack-w);
+    height: calc(var(--stack-w) * 0.6 + 140px);   /* so hoch wie die Fotos, kein Loch darunter */
     margin: 0 auto;
     padding: 0;
     font: inherit;
@@ -817,7 +796,6 @@ sup a {
 .chart-card--orange   { background: #b9563a; }
 .chart-card--brown    { background: var(--brown); }
 .chart-card--bordeaux { background: var(--bordeaux); }
-.chart-card--plain    { background: rgba(0, 0, 0, 0.06); }
 
 .section--bordeaux .chart-card--brown {
     background: #6e3d2a;
@@ -884,19 +862,6 @@ sup a {
     color: var(--bordeaux);
     background: var(--cream);
     border-color: var(--cream);
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tags span {
-    padding: 4px 10px;
-    font-size: var(--fs-h4);
-    border: 1px dashed currentColor;
-    border-radius: 6px;
 }
 
 .kpi-pills {
@@ -1079,11 +1044,6 @@ input[type="range"] {
     margin-bottom: var(--s1);
 }
 
-.info-card-text {
-    margin: 0;
-    line-height: 1.4;
-}
-
 .list-card {
     padding: var(--s2) var(--s2);
     color: var(--ink);
@@ -1106,46 +1066,6 @@ input[type="range"] {
 
 .list-card li {
     margin-bottom: 6px;
-}
-
-.method-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
-}
-
-.method-card {
-    padding-top: 14px;
-    font-size: 15px;
-    line-height: 1.5;
-    border-top: 3px solid var(--bordeaux);
-}
-
-.method-card h3 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    font-size: 18px;
-}
-
-.method-card .icon {
-    fill: var(--orange);
-}
-
-.method-card ul {
-    margin: 0;
-    padding-left: 18px;
-}
-
-.method-card li {
-    margin-bottom: 8px;
-}
-
-.method-card a {
-    font-weight: 600;
-    color: var(--bordeaux);
-    text-underline-offset: 2px;
 }
 
 .container--narrow > h3 {
@@ -1299,7 +1219,6 @@ details p {
     margin-bottom: 6px;
 }
 
-
 /* Burger-Knopf (nur Handy und Tablet) */
 .menu-button {
     display: none;
@@ -1313,7 +1232,6 @@ details p {
 #guess-result:empty {
     display: none;
 }
-
 
 /* ==========================================================================
                                      Responsive
@@ -1336,11 +1254,6 @@ details p {
     .cards,
     .cards--3 {
         grid-template-columns: 1fr;
-    }
-
-    .cards--4,
-    .method-grid {
-        grid-template-columns: 1fr 1fr;
     }
 
     /* Burger-Menü: runder Knopf oben rechts, Kapitel klappen darunter auf */
@@ -1446,8 +1359,9 @@ details p {
     }
 
     .polaroids {
+        width: 100%;
         max-width: 340px;
-        height: 330px;
+        height: 350px;
         margin-top: 0;
     }
 
@@ -1470,9 +1384,9 @@ details p {
 
     .scrolly .sim {
         order: 0;
-        top: 0;
+        top: var(--head);
         z-index: 2;
-        padding-top: 64px;
+        padding-top: var(--s1);
         padding-bottom: var(--s1);
         background: var(--bordeaux);
     }
@@ -1538,9 +1452,7 @@ details p {
         --fs-h2: 28px;
     }
 
-    .hero-numbers,
-    .cards--4,
-    .method-grid {
+    .hero-numbers {
         grid-template-columns: 1fr;
     }
 
@@ -1564,5 +1476,305 @@ details p {
 
     * {
         transition: none !important;
+    }
+}
+
+/* --- Legende Grafik 1 --- */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 12px 0 0;
+    font-size: 15px;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.swatch {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.swatch--peach { background: var(--orange-light); }
+.swatch--cream { background: var(--cream); }
+
+/* Zusatzinfo auf dunklem Hintergrund */
+.section--brown details {
+    margin-top: var(--s1);
+    background: rgba(243, 239, 231, 0.08);
+    border-color: rgba(243, 239, 231, 0.25);
+}
+
+.section--brown summary .icon { fill: var(--orange-light); }
+.section--brown summary::after { color: inherit; }
+.section--brown details p { margin-left: 32px; }
+
+@media (max-width: 600px) {
+    .section--brown details p { margin-left: 0; }
+}
+
+/* ==========================================================================
+                   Handy und Tablet: lebendiger (Stapel, Karten, Bänder)
+   ========================================================================== */
+
+/* Lesefortschritt und Kernzahl-Bänder gibt es nur auf kleinen Bildschirmen */
+.progress,
+.big-number {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    /* Kopf bleibt oben stehen: Logo, Menü-Knopf und darunter die Leselinie mit Pfote.
+       Beim Runterscrollen klappt der Kopf weg, nur Linie und Kapitel bleiben (body.is-compact).
+       script.js setzt --p = gelesener Anteil der Seite */
+    body {
+        --head: 74px;
+        padding-top: 74px;
+    }
+
+    body.is-compact {
+        --head: 46px;
+    }
+
+    .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 6px 0 20px;
+        background: rgba(243, 239, 231, 0.95);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s;
+    }
+
+    .is-compact .site-header {
+        transform: translateY(-100%);
+    }
+
+    .menu-button {
+        top: 6px;
+    }
+
+    .nav {
+        top: 82px;
+    }
+
+    .section {
+        scroll-margin-top: 74px;   /* Kapitel-Links landen unter dem Kopf */
+    }
+
+    .progress {
+        position: fixed;
+        top: 54px;
+        left: 0;
+        right: 0;
+        z-index: 31;
+        display: block;
+        padding: 6px 20px 0;
+        pointer-events: none;
+        transition: top 0.3s, padding 0.3s;
+    }
+
+    .is-compact .progress {
+        top: 0;
+        padding: 14px 20px 6px;
+        background: rgba(243, 239, 231, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .progress-track {
+        position: relative;
+        display: block;
+        height: 4px;
+        background: var(--line);
+        border-radius: 2px;
+    }
+
+    .progress-bar {
+        display: block;
+        width: calc(var(--p, 0) * 100%);
+        height: 100%;
+        background: var(--orange);
+        border-radius: 2px;
+    }
+
+    .progress-paw {
+        position: absolute;
+        top: -6px;
+        left: calc(var(--p, 0) * 100%);
+        width: 16px;
+        height: 16px;
+        fill: var(--orange);
+        transform: translateX(-50%) rotate(90deg);
+    }
+
+    /* «Kapitel 1 von 4» nur im eingeklappten Kopf */
+    .progress-label {
+        display: none;
+        margin-top: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--muted);
+    }
+
+    .is-compact .progress-label {
+        display: block;
+    }
+
+    /* Polaroids als Stapel: zwei Fotos schauen schräg hinter dem vorderen hervor */
+    .polaroid--left,
+    .polaroid--right {
+        opacity: 1;
+        top: 16px;
+    }
+
+    /* hintere Fotos etwas kleiner, damit sie nicht in den Hinweis darunter ragen */
+    .polaroid--left  { transform: translateX(-72%) rotate(-10deg) scale(0.86); }
+    .polaroid--right { transform: translateX(-28%) rotate(8deg) scale(0.86); }
+    .polaroid--center { transform: translateX(-50%) rotate(-2.5deg); }
+
+    /* Beschriftung nur auf dem vorderen Foto, die hinteren zeigen nur das Bild */
+    .polaroid--left figcaption,
+    .polaroid--right figcaption {
+        visibility: hidden;
+    }
+
+    /* Kennzahlen als farbige Karten nebeneinander */
+    .hero-numbers,
+    .hero-numbers p + p {
+        border: 0;
+    }
+
+    .hero-numbers {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .hero-numbers p,
+    .hero-numbers p + p {
+        max-width: none;
+        margin: 0;
+        padding: 14px 14px 16px;
+        font-size: 14px;
+        line-height: 1.35;
+        color: var(--cream);
+        background: var(--bordeaux);
+        border-radius: 18px;
+        box-shadow: 0 12px 24px -14px rgba(59, 15, 15, 0.7);
+    }
+
+    .hero-numbers p + p {
+        background: var(--orange-dark);
+        box-shadow: 0 12px 24px -14px rgba(169, 68, 31, 0.7);
+    }
+
+    .hero-numbers .chart-number,
+    .hero-numbers p + p .chart-number {
+        margin-bottom: 6px;
+        font-size: 40px;
+        color: inherit;
+    }
+
+    /* Kernzahl als Band über die ganze Breite */
+    .big-number {
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+        margin: var(--s2) calc(-1 * var(--s2));
+        padding: 22px var(--s2) 24px;
+        color: var(--cream);
+        background: var(--bordeaux);
+    }
+
+    .big-number--orange {
+        background: var(--orange-dark);
+    }
+
+    .big-number span {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .big-number span:first-child {
+        font-weight: 500;
+        color: var(--orange-light);
+    }
+
+    .big-number--orange span:first-child {
+        color: var(--cream);
+    }
+
+    .big-number strong {
+        margin: 4px 0 6px;
+        font-family: var(--font-display), sans-serif;
+        font-size: 80px;
+        font-weight: 400;
+        line-height: 1;
+    }
+
+    /* Grafik-Karten bis an den Rand, oben rund, unten nahtlos zum nächsten Kapitel */
+    .split > figure.chart-card {
+        margin: var(--s2) calc(-1 * var(--s2)) calc(-1 * var(--s3));
+        padding: 28px var(--s2) 40px;
+        border-radius: 32px 32px 0 0;
+        box-shadow: 0 -14px 30px -20px rgba(59, 15, 15, 0.6);
+    }
+
+    .split > figure.chart-card--light {
+        border-width: 1px 0 0;
+    }
+}
+
+/* Handy: Namen im Copyright auf einer Zeile, Platz für den Nach-oben-Knopf darunter */
+@media (max-width: 860px) {
+    .footer-bottom {
+        padding-bottom: 68px;
+    }
+
+    .footer-bottom .container {
+        padding: 0 20px;
+    }
+
+    .site-footer .copyright {
+        font-size: min(13px, calc((100vw - 40px) / 27.6));   /* 27.6 = Breite der Zeile pro px Schrift */
+        white-space: nowrap;
+    }
+}
+
+/* Kleiner Desktop und grosses Tablet quer: Titel und Fotos teilen sich die Breite je zur Hälfte,
+   damit die Hundefotos gross genug bleiben */
+@media (min-width: 861px) and (max-width: 1100px) {
+    .hero .split {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--s2);
+    }
+
+    .hero h1 {
+        font-size: 6.6vw;
+    }
+
+    /* Stapel links in der Spalte, rechts bleibt Platz für das schräge Foto */
+    .polaroid-area {
+        --stack-w: min(90cqw, 400px);
+    }
+
+    .polaroids {
+        margin-left: 0;
+    }
+
+    .polaroid-hint {
+        width: var(--stack-w);
+        margin-left: 0;
+    }
+
+    .polaroid-note {
+        left: calc(var(--stack-w) / 2);
     }
 }
