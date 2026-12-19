@@ -73,7 +73,7 @@ Die drei CSV-Dateien stammen aus der Tierstatistik der Identitas AG (Hundedatenb
 
 Die Dateien liegen deshalb im Ordner `data/` des Repositorys.
 
-- **Schweizer Tierschutz STS** — Hundestatistik 2020–2025 (Aufnahmen, Verzicht-, Findel- und beschlagnahmte Hunde, Vermittlungen), auf Anfrage erhalten. Die Zahlen sind im JavaScript hinterlegt, da es dafür keine API gibt.
+- **Schweizer Tierschutz STS** — Hundestatistik 2020–2025 (Aufnahmen, Verzicht-, Findel- und beschlagnahmte Hunde, Vermittlungen), auf Anfrage per E-Mail erhalten am 24.09.2026. Die Zahlen sind im JavaScript hinterlegt, da es dafür keine API gibt.
 - **Dog CEO API** — Quelle für zufällig geladene Hundebilder: https://dog.ceo/dog-api/
 - **Recherche** — Medienberichte und Merkblätter aus dem Quellenverzeichnis der Website (u. a. Blick, SRF, Plattform J, 20 Minuten, STS-Tierschutzstatistik 2024, Merkblatt zu AMICUS).
 
@@ -213,6 +213,22 @@ Frontend / Diagramme und Data Story
 ### Foto des Marktstands
 
 ![Foto des Marktstands](img/screenshots/marktstand.jpeg)
+
+---
+
+## Datenstand und Methodik
+
+| | Identitas (Datenbank) | Schweizer Tierschutz STS |
+| --- | --- | --- |
+| **Bezug** | 3 CSV-Dateien, heruntergeladen am 12.10.2026, 13:43 Uhr | per E-Mail erhalten am 24.09.2026 |
+| **Zeitraum der Daten** | Januar 2016 bis August 2026 | 2020 bis 2025 |
+| **Was ein Wert bedeutet** | Bestand am Monatsende (Stichtag): so viele Hunde bzw. Heime waren am letzten Tag des Monats registriert | Aufnahmen im ganzen Jahr in den Heimen der STS-Sektionen |
+| **Weg auf die Website** | ETL → Datenbank → `unload.php` | direkt im JavaScript hinterlegt |
+
+- **Nur ganze Jahre:** Die Story vergleicht ganze Jahre von 2016 bis 2025. Für 2026 liegen erst die Monate Januar bis August vor. Die Daten werden zwar vollständig in die Datenbank geladen, `unload.php` gibt aber nur 2016–2025 aus.
+- **Jahresvergleiche mit dem Dezember-Wert:** Wenn die Website «Ende 2018» oder «Ende 2025» nennt, ist der Bestand am 31. Dezember des jeweiligen Jahres gemeint.
+- **Basisjahr 2018:** Prozentuale Veränderungen werden ab Ende 2018 berechnet, weil die Tierheime in AMICUS in den ersten Jahren nach dem Start 2016 erst nach und nach erfasst wurden (siehe Kapitel 2 der Story).
+- **Bestand und Aufnahmen sind nicht direkt vergleichbar:** Identitas zeigt den Bestand an einem Stichtag (das «Foto»), der STS die Aufnahmen über ein ganzes Jahr (der «Film»). Zudem zählt Identitas alle Heime, der STS nur die Heime seiner Sektionen.
 
 ---
 
