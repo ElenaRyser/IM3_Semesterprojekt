@@ -1,32 +1,18 @@
 <?php
 /**
- * Extract: Registrierte Hunde im Land (CSV)
+ * Extract: Registrierte Hunde in der Schweiz (CSV)
  *
- * Liest data/registered_dogs.csv und gibt jede Zeile als assoziatives Array zurück.
- * Leere Zeilen werden übersprungen, Spaltennamen ohne Leerzeichen.
+ * Liest data/registered_dogs.csv mit readCsv() aus extract_helpers.php.
  *
  * Rückgabe: [['Year' => '2016', 'Month' => '1', 'Total' => '485504'], ...]
  */
 
-$handle = fopen(__DIR__ . '/../data/registered_dogs.csv', 'r');
+declare(strict_types=1);
 
-// Erste Zeile = Spaltennamen
-$header = array_map('trim', fgetcsv($handle, null, ',', '"', ''));
+require_once __DIR__ . '/extract_helpers.php';
 
-$registeredDogs = [];
-while (($row = fgetcsv($handle, null, ',', '"', '')) !== false) {
-    if ($row[0] === '' || $row[0] === null) {
-        continue; // leere Zeile
-    }
-    $registeredDogs[] = array_combine($header, $row);
-}
-fclose($handle);
+$registeredDogs = readCsv('registered_dogs.csv');
 
-// Direkt im Browser geöffnet: Daten zur Kontrolle anzeigen
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
-    header('Content-Type: text/plain; charset=utf-8');
-    print_r($registeredDogs);
-    echo count($registeredDogs) . " Zeilen\n";
-}
+showIfCalledDirectly(__FILE__, $registeredDogs, 'Zeilen');
 
 return $registeredDogs;

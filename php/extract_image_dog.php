@@ -7,7 +7,9 @@
  * abgefragt. So dauert nicht jeder Lauf lange.
  *
  * Neue Bilder holen: data/dog_images.json löschen
- * oder die Datei im Browser mit ?refresh=1 aufrufen.
+ * oder load.php mit Schlüssel und ?refresh=1 aufrufen (load.php?key=…&refresh=1).
+ * Ein direkter Aufruf dieser Datei mit ?refresh=1 wird ignoriert, damit nicht
+ * jede Person die gespeicherten Bilder überschreiben kann.
  *
  * Nur Rohdaten: Prüfen macht transform.php, Speichern in der DB macht load.php.
  *
@@ -16,9 +18,12 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/extract_helpers.php';
+
 $imageCachePath = __DIR__ . '/../data/dog_images.json';
 $imageCount = 127; // gleich viele Bilder wie Monate in den CSV-Daten
-$refreshImages = isset($_GET['refresh']);
+// Nur erlaubt, wenn load.php den Schlüssel geprüft hat (setzt ETL_AUTHORIZED).
+$refreshImages = isset($_GET['refresh']) && defined('ETL_AUTHORIZED');
 
 $dogImageUrls = [];
 
@@ -56,11 +61,6 @@ if (!$refreshImages && is_file($imageCachePath)) {
     }
 }
 
-// Direkt im Browser geöffnet: Daten zur Kontrolle anzeigen
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
-    header('Content-Type: text/plain; charset=utf-8');
-    print_r($dogImageUrls);
-    echo count($dogImageUrls) . " Bild-URLs\n";
-}
+showIfCalledDirectly(__FILE__, $dogImageUrls, 'Bild-URLs');
 
 return $dogImageUrls;

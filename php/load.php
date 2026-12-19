@@ -7,6 +7,11 @@
  *
  * Vorher sql/schema.sql in phpMyAdmin ausführen.
  *
+ * Aufruf nur mit dem geheimen Schlüssel aus config.php ($etlKey):
+ *   load.php?key=…             Daten neu laden
+ *   load.php?key=…&refresh=1   zusätzlich neue Hundebilder von der API holen
+ * Im Terminal (php php/load.php) braucht es keinen Schlüssel.
+ *
  * Speichert:
  * - Monatliche Hundedaten in monthly_dog_statistics
  * - Geprüfte Bild-URLs in dog_images
@@ -21,20 +26,43 @@ header('Content-Type: text/plain; charset=utf-8');
 
 $configPath = __DIR__ . '/../config.php';
 
-echo "Konfiguration: {$configPath}\n";
-
 if (!is_file($configPath)) {
     http_response_code(503);
-    exit("config.php fehlt im Hauptordner des Projekts.\n");
+    exit("Konfiguration fehlt.\n");
 }
 
 require $configPath;
 
+// Zugriffsschutz: Im Browser nur mit dem richtigen Schlüssel (?key=…).
+// hash_equals vergleicht in konstanter Zeit, damit man den Schlüssel
+// nicht über die Antwortzeit erraten kann.
+$isCli = PHP_SAPI === 'cli';
+// trim(): Leerzeichen entfernen, die beim Kopieren oft mitkommen.
+$expectedKey = trim((string)($etlKey ?? ''));
+$givenKey = trim((string)($_GET['key'] ?? ''));
+
+if (!$isCli && $expectedKey === '') {
+    // In config.php fehlt $etlKey: load.php bleibt ganz gesperrt.
+    http_response_code(503);
+    exit("Gesperrt: In config.php ist kein Schlüssel (\$etlKey) hinterlegt.\n");
+}
+
+if (!$isCli && !hash_equals($expectedKey, $givenKey)) {
+    http_response_code(403);
+    exit("Zugriff verweigert: Schlüssel fehlt oder ist falsch.\n");
+}
+
+// Ab hier ist der Aufruf erlaubt. extract_image_dog.php prüft diese Konstante,
+// bevor es auf ?refresh=1 reagiert.
+define('ETL_AUTHORIZED', true);
+
 try {
     $pdo = new PDO($dsn, $username, $password, $options);
 } catch (Throwable $error) {
+    // Genaue Meldung nur ins Server-Log, nicht in den Browser.
+    error_log('load.php: Datenbankverbindung fehlgeschlagen: ' . $error->getMessage());
     http_response_code(500);
-    exit("Datenbankverbindung fehlgeschlagen: " . $error->getMessage() . "\n");
+    exit("Datenbankverbindung fehlgeschlagen. Details stehen im Server-Log.\n");
 }
 
 $result = include __DIR__ . '/transform.php';
@@ -134,7 +162,7 @@ try {
         $pdo->rollBack();
     }
 
+    error_log('load.php: Load fehlgeschlagen: ' . $error->getMessage());
     http_response_code(500);
-    exit("Load fehlgeschlagen: " . $error->getMessage() . "\n");
+    exit("Load fehlgeschlagen, die Datenbank bleibt unverändert. Details stehen im Server-Log.\n");
 }
-?>

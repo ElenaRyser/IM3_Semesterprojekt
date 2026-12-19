@@ -8,6 +8,8 @@
  *   unload.php?dataset=images   Bild-URLs der Hunde (für die Polaroids)
  */
 
+declare(strict_types=1);
+
 // Dem Browser sagen: Die Antwort ist JSON, nicht HTML.
 // Muss vor jeder Ausgabe stehen.
 header('Content-Type: application/json; charset=utf-8');

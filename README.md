@@ -1,20 +1,3 @@
-# Spurensuche
-
-Kurze Beschreibung des Projekts mit folgenden Themen: 
-
-● Kurzbeschreibung des Projekts (ca. 500 Zeichen) 
-
-● Learnings 
-
-● Schwierigkeiten 
-
-● benutzte Ressourcen 
-
-● mindestens jeweils ein Screenshot in Mobile- und Desktop-Ansicht 
-
-● Foto des Marktstands
-
-
 # Spurensuche 🐾
 
 **Semesterprojekt — Interaktive Medien III (IM3)**  
@@ -28,8 +11,7 @@ _FH Graubünden (FHGR)_
 
 ## Projektübersicht
 
-**Spurensuche** ist eine datenjournalistische Website, die ein Paradoxon rund um Hunde und Tierheime in der Schweiz untersucht: Entgegen der weitverbreiteten Annahme eines permanent überlasteten Tierschutzes hat sich die Situation in den Schweizer Tierheimen strukturell entlastet: Während der Gesamthundebestand im Land und die Anzahl der registrierten Tierheime seit 2018 massiv angestiegen sind, ist der totale Bestand an Hunden in Tierheimen kontinuierlich zurückgegangen, was zu einer stark gesunkenen Durchschnittsbelastung pro Institution führt.  
-Mit einer interaktiven Data Story macht das Projekt die Entwicklung über mehrere Jahre sichtbar und lädt dazu ein, die Zahlen und ihre Zusammenhänge genauer zu erkunden.
+**Spurensuche** ist eine datenjournalistische Website über Hunde und Tierheime in der Schweiz. Seit 2018 ist die Zahl der registrierten Hunde um rund 10 % gestiegen, die Zahl der Hunde in Tierheimen aber um rund 40 % gesunken. Sind die Heime also entlastet? Die Data Story prüft diese naheliegende Erklärung mit Daten von Identitas und dem Schweizer Tierschutz STS und zeigt: Der Bestand an einem Stichtag sagt wenig über die Arbeit aus. Die Aufnahmen bleiben hoch, und schwer vermittelbare Hunde bleiben lange.
 
 ## Die Story
 
@@ -38,7 +20,7 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 **Fragestellung:** Wie hat sich das Verhältnis zwischen der allgemeinen Hundepopulation in der Schweiz, der physischen Tierheim-Infrastruktur und dem tatsächlichen Belegungsdruck in den Tierheimen zwischen 2018 und 2025 entwickelt?
 
 1. **Prolog – Das Bild im Kopf:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime und Medienberichte nach der Pandemie. Eine Schätzfrage: Wie hat sich die Zahl der Hunde in Schweizer Tierheimen seit 2018 verändert?
-2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 502’000 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
+2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 501’000 Ende 2018 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
 3. **Kapitel 2 – Die falsche Spur:** Die Zahl der registrierten Tierheime stieg von 11 (2016) auf 91 (2025). Die Statistik beginnt aber erst mit der Hundedatenbank AMICUS am 1.1.2016. Der Anstieg zeigt deshalb vor allem, wie die Heime nach und nach erfasst wurden. Ab 2018 gerechnet schrumpft er von +727 % auf +117 %. Auch «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist darum kein Beleg für Entlastung.
 4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht weniger Arbeit bedeutet.
 5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, entspannt hat sich die Lage dadurch nicht.
@@ -46,8 +28,7 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 
 Die Website ist als fortlaufende Data Story aufgebaut. Sie kombiniert Texte, Kennzahlen und Diagramme. Einzelne Animationen können erneut abgespielt werden.
 
-
-### Schwierigkeiten
+## Schwierigkeiten
 
 Zu Beginn empfanden wir den Unterricht teilweise als unstrukturiert. Dadurch war für uns nicht immer nachvollziehbar, was genau unsere Aufgabe war. Es fiel uns auch schwer, die Inputs im Unterricht direkt aufzunehmen und in konkrete Arbeitsschritte zu übersetzen.
 
@@ -55,7 +36,7 @@ Der UX-Input brachte anschliessend einen ersten Lichtblick: Wir begannen, die Au
 
 Eine weitere Herausforderung war das Zusammenspiel von Frontend und Backend. Die Daten mussten so aufbereitet und bereitgestellt werden, dass sie im Frontend korrekt dargestellt werden konnten. Dafür war eine gute Kommunikation im Team wichtig. Wir mussten uns regelmässig abstimmen, damit Datenstruktur, technische Umsetzung und Gestaltung zusammenpassen. Rückblickend ist uns diese Zusammenarbeit gut gelungen.
 
-### Learnings
+## Learnings
 
 - **Daten verständlich erzählen:** Wir haben gelernt, Daten nicht nur darzustellen, sondern sie in eine nachvollziehbare Geschichte mit einer klaren Fragestellung einzubetten.
 - **ETL-Prozess verstehen:** Wir haben uns mit den einzelnen Schritten Extract, Transform, Load und Unload auseinandergesetzt und gelernt, wie Daten aus unterschiedlichen Quellen eingelesen, aufbereitet, in einer Datenbank gespeichert und für die Website wieder ausgegeben werden.
@@ -66,7 +47,7 @@ Eine weitere Herausforderung war das Zusammenspiel von Frontend und Backend. Die
 Wir informierten uns gegenseitig über unsere aktuellen Arbeitsschritte und den Projektstand, sodass alle Beteiligten wussten, woran die anderen arbeiteten. 
 Durch gegenseitiges Feedback konnten wir Unklarheiten frühzeitig klären, unsere Arbeit vereinheitlichen und das Projekt laufend verbessern. Rückblickend ist uns die Zusammenarbeit gut gelungen, wodurch die einzelnen Bestandteile zu einem stimmigen Gesamtergebnis zusammengeführt werden konnten.
 
-### Fazit
+## Fazit
 
 Die Recherche zeigt: Weniger Hunde im Tierheim bedeuten nicht weniger Arbeit. Die naheliegende Erklärung einer «Entlastung» hält dem Datencheck nicht stand, weil der Bestand nur einen Stichtag zeigt, die Aufnahmen hoch bleiben und schwer vermittelbare Hunde länger bleiben.
 
@@ -83,6 +64,15 @@ Für die Datenaufbereitung wurden folgende Dateien beziehungsweise Datenquellen 
 - `registered_dogs.csv` — Daten zu registrierten Hunden in der Schweiz.
 - `total_dogs_shelter.csv` — Daten zu Hunden in Tierheimen.
 - `animal_shelters.csv` — Daten zu registrierten Tierheimen.
+
+Die drei CSV-Dateien stammen aus der Tierstatistik der Identitas AG (Hundedatenbank AMICUS). Heruntergeladen wurden sie von diesen Seiten, die inzwischen nicht mehr erreichbar sind:
+
+- https://tierstatistik.identitas.ch/de/dogs-CH.html
+- https://tierstatistik.identitas.ch/de/dogs-Centres.html
+- https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html
+
+Die Dateien liegen deshalb im Ordner `data/` des Repositorys.
+
 - **Schweizer Tierschutz STS** — Hundestatistik 2020–2025 (Aufnahmen, Verzicht-, Findel- und beschlagnahmte Hunde, Vermittlungen), auf Anfrage erhalten. Die Zahlen sind im JavaScript hinterlegt, da es dafür keine API gibt.
 - **Dog CEO API** — Quelle für zufällig geladene Hundebilder: https://dog.ceo/dog-api/
 - **Recherche** — Medienberichte und Merkblätter aus dem Quellenverzeichnis der Website (u. a. Blick, SRF, Plattform J, 20 Minuten, STS-Tierschutzstatistik 2024, Merkblatt zu AMICUS).
@@ -97,7 +87,7 @@ Die Hundebilder dienen der visuellen Gestaltung und haben keinen direkten Zusamm
 - **Chart.js** — Darstellung der Diagramme.
 - **Hostpoint** — Hosting der Website und Datenbank.
 - **GitHub** — Versionsverwaltung und Zusammenarbeit am Code.
-- **Visual Studio Code** — Bearbeitung der Projektdateien.
+- **PhpStorm** — Bearbeitung der Projektdateien und Upload auf den Server per FTP.
 
 ---
 
@@ -116,6 +106,8 @@ Mit der Datei `schema.sql` wird die Struktur der MySQL-Datenbank definiert. Sie 
 
 Die beiden Tabellen enthalten unterschiedliche Daten. Die Hundebilder stammen aus der Dog CEO API und haben keinen direkten statistischen Zusammenhang mit den monatlichen Hundestatistiken.
 
+Die Datenbank schützt sich selbst vor doppelten Einträgen: `UNIQUE (year, month)` erlaubt jeden Monat nur einmal, `UNIQUE (imageUrl)` jede Bild-URL nur einmal. Beide Tabellen nutzen InnoDB, weil nur diese Speicher-Engine Transaktionen unterstützt, die `load.php` für das Zurücksetzen bei Fehlern braucht.
+
 ### 2. Extract – Quelldaten einlesen
 
 Die Extract-Dateien lesen Daten aus drei CSV-Dateien und einer API ein:
@@ -123,9 +115,11 @@ Die Extract-Dateien lesen Daten aus drei CSV-Dateien und einer API ein:
 - `extract_registered_dogs.php`: liest die registrierten Hunde aus `registered_dogs.csv`.
 - `extract_total_dogs_shelter.php`: liest die Hunde in Tierheimen aus `total_dogs_shelter.csv`.
 - `extract_animal_shelters.php`: liest die Anzahl der Tierheime aus `animal_shelters.csv`.
-- `extract_image_dog.php`: ruft über die Dog CEO API eine zufällige Hundebild-URL ab und prüft, ob sie ein gültiges Bildformat besitzt und erreichbar ist.
+- `extract_image_dog.php`: ruft über die Dog CEO API 127 zufällige Hundebild-URLs ab (in Paketen von höchstens 50, so viele erlaubt die API pro Anfrage) und speichert sie in `data/dog_images.json`. Bei späteren Läufen wird diese Datei verwendet, statt die API erneut abzufragen. Neue Bilder holt `load.php?key=…&refresh=1`.
 
-Die drei CSV-Dateien liefern die statistischen Rohdaten. Die API liefert unabhängig davon eine validierte Bild-URL.
+Die gemeinsamen Funktionen stehen in `extract_helpers.php`: `readCsv()` liest eine CSV-Datei ein (Spaltennamen aus der ersten Zeile, leere und fehlerhafte Zeilen werden übersprungen), `showIfCalledDirectly()` zeigt die Daten zur Kontrolle an, wenn eine Extract-Datei direkt im Browser geöffnet wird. So steht dieser Code nur einmal im Projekt.
+
+Die drei CSV-Dateien liefern die statistischen Rohdaten. Die API liefert unabhängig davon die Bild-URLs. Die Extract-Dateien geben nur Rohdaten zurück: Geprüft wird erst in `transform.php`.
 
 ### 3. Transform – Daten aufbereiten
 
@@ -137,7 +131,8 @@ Die drei CSV-Dateien liefern die statistischen Rohdaten. Die API liefert unabhä
 - Die kombinierten Daten werden chronologisch sortiert.
 
 **Hundebilder:**
-- Die Bild-URL wird auf ein gültiges Dateiformat und ihre Erreichbarkeit geprüft.
+- Nur URLs mit gültigem Bildformat (jpg, jpeg, png) werden übernommen, doppelte URLs werden entfernt.
+- Jede URL wird per HEAD-Request auf Erreichbarkeit geprüft. Die Anfragen laufen parallel (`curl_multi`), damit die Prüfung nur wenige Sekunden dauert.
 - Die Bilddaten werden separat von den statistischen Daten aufbereitet.
 
 Als Ergebnis entstehen zwei getrennte Datenarrays: `monthlyDogData` für die monatlichen Statistiken und `dogImageData` für die validierten Hundebilder. Zusätzlich werden Metadaten zur Verarbeitung bereitgestellt.
@@ -147,28 +142,31 @@ Als Ergebnis entstehen zwei getrennte Datenarrays: `monthlyDogData` für die mon
 `load.php` übernimmt die aufbereiteten Daten und speichert sie in der MySQL-Datenbank.
 
 Der Ablauf umfasst:
-1. Laden der Datenbankkonfiguration aus `config.php`.
-2. Ausführen von `transform.php`, um die aufbereiteten Daten zu erhalten.
+1. Laden der Datenbankkonfiguration aus `config.php`. Diese Datei ist nicht im Repository, weil sie die Zugangsdaten enthält. Die Vorlage ohne Werte ist `config.template.php`.
+2. Prüfen des geheimen Schlüssels: Im Browser läuft `load.php` nur als `load.php?key=…`, sonst antwortet es mit Status 403. So kann nicht jede Person die Datenbank neu laden.
 3. Aufbau einer Datenbankverbindung über PDO.
-4. Starten einer Transaktion.
-5. Löschen der bestehenden Datensätze in den beiden Tabellen.
-6. Einfügen der monatlichen Statistiken in `monthly_dog_statistics` und der validierten Bild-URLs in `dog_images`.
-7. Bestätigen der Transaktion bei erfolgreicher Verarbeitung oder Zurücksetzen der Änderungen bei einem Fehler.
+4. Ausführen von `transform.php`, um die aufbereiteten Daten zu erhalten. Liefert Transform keine Daten, bricht `load.php` ab und die Datenbank bleibt unverändert.
+5. Starten einer Transaktion.
+6. Löschen der bestehenden Datensätze in den beiden Tabellen.
+7. Einfügen der monatlichen Statistiken in `monthly_dog_statistics` und der validierten Bild-URLs in `dog_images`.
+8. Bestätigen der Transaktion bei erfolgreicher Verarbeitung oder Zurücksetzen der Änderungen bei einem Fehler.
 
 Die Statistiken und Hundebilder werden in getrennten Tabellen gespeichert. Dadurch bleiben die Bilddaten unabhängig von den statistischen Daten.
 
 ### 5. Unload – Daten für das Frontend bereitstellen
 
-Der Unload-Schritt liest die benötigten Daten aus der Datenbank aus und bereitet sie für die Website auf.
+`unload.php` liest die benötigten Daten aus der Datenbank und gibt sie als JSON aus. Das Frontend (`script.js`) ruft die Datei per `fetch()` auf.
 
-Dazu gehören:
-- Abrufen der monatlichen Statistiken aus `monthly_dog_statistics`.
-- Berechnen jährlicher Durchschnittswerte sowie Minimal- und Maximalwerte.
-- Berechnen prozentualer Veränderungen anhand des Referenzwerts vom Dezember 2018.
-- Abrufen validierter Bild-URLs aus `dog_images`.
-- Zusammenstellen der Ergebnisse und Metadaten in einer JSON-Ausgabe.
+| Aufruf | Inhalt |
+| --- | --- |
+| `unload.php` | Monatliche Statistiken 2016–2025 aus `monthly_dog_statistics`, chronologisch sortiert |
+| `unload.php?dataset=images` | Validierte Bild-URLs aus `dog_images` |
 
-Die JSON-Daten werden anschliessend vom Frontend verwendet, um die Kennzahlen und Diagramme der Data Story darzustellen. Die Hundebilder werden unabhängig von den statistischen Daten bereitgestellt.
+- Es werden nur die Spalten abgefragt, die das Frontend braucht (kein `SELECT *`). Mit `AS` erhalten sie die mit dem Frontend vereinbarten Namen (`animal_shelter`, `total_dogs_shelter`, `registered_dogs`, `image_dog`).
+- Nur die Werte `months` und `images` sind als Parameter erlaubt, alles andere wird mit Status 400 abgelehnt.
+- Bei einem Datenbankfehler wird die genaue Meldung ins Server-Log geschrieben und das Frontend erhält nur eine kurze Fehlermeldung.
+
+Die Berechnungen für die Story (z. B. prozentuale Veränderungen seit 2018) macht das Frontend mit diesen Daten.
 
 ### Übersicht des Datenflusses
 
@@ -192,7 +190,7 @@ LOAD
 └── dog_images
 ↓
 UNLOAD
-├── Statistiken auslesen und berechnen
+├── Statistiken auslesen
 └── Validierte Bild-URLs auslesen
 ↓
 JSON
@@ -204,22 +202,17 @@ Frontend / Diagramme und Data Story
 
 ## Bilddokumentation
 
-Die folgenden Platzhalter können durch die eigenen Bilder ersetzt werden. Passe die Dateipfade an die tatsächliche Ordnerstruktur im Repository an.
-
 ### Desktop-Ansicht
 
-<!-- Screenshot der Website in der Desktop-Ansicht hier einfügen -->
-![Screenshot der Desktop-Ansicht](screenshots/spurensuche-desktop.png)
+![Screenshot der Desktop-Ansicht](img/screenshots/spurensuche_desktop.png)
 
 ### Mobile-Ansicht
 
-<!-- Screenshot der Website in der Mobile-Ansicht hier einfügen -->
-![Screenshot der Mobile-Ansicht](screenshots/spurensuche-mobile.png)
+<img src="img/screenshots/spurensuche_mobile.jpg" alt="Screenshot der Mobile-Ansicht" width="320">
 
 ### Foto des Marktstands
 
-<!-- Foto des Marktstands hier einfügen -->
-![Foto des Marktstands](screenshots/marktstand.jpg)
+![Foto des Marktstands](img/screenshots/marktstand.jpeg)
 
 ---
 
@@ -228,9 +221,9 @@ Die folgenden Platzhalter können durch die eigenen Bilder ersetzt werden. Passe
 Die Website stellt Entwicklungen anhand der verfügbaren Daten dar. Die dargestellten Zahlen zeigen zunächst, wie sich die erfassten Werte über die Zeit verändern. Aus diesen Zahlen allein lässt sich nicht automatisch erklären, weshalb sich eine Entwicklung verändert hat oder welche Ursachen dahinterstehen. Die Interpretation sollte deshalb bei den tatsächlich erhobenen und dargestellten Daten bleiben.
 Dabei gelten folgende Grenzen:
 
-AMICUS gibt es erst seit dem 1.1.2016, frühere Jahre fehlen.
-Identitas zählt alle Heime, der STS nur die Heime seiner Sektionen (2025: 66).
-Zur Aufenthaltsdauer der Hunde und zur Zahl der Plätze pro Heim gibt es keine Daten.
+- AMICUS gibt es erst seit dem 1.1.2016, frühere Jahre fehlen.
+- Identitas zählt alle Heime, der STS nur die Heime seiner Sektionen (2025: 66).
+- Zur Aufenthaltsdauer der Hunde und zur Zahl der Plätze pro Heim gibt es keine Daten.
 
 ---
 
@@ -238,8 +231,6 @@ Zur Aufenthaltsdauer der Hunde und zur Zahl der Plätze pro Heim gibt es keine D
 
 **Projekt:** Spurensuche  
 **Studiengang:** Multimedia Production, FHGR  
-**Frontend:** Lea Kamber, Catia Guerreiro 
-**Backend:** Elena Ryser, Cenia Revel
+**Frontend:** Lea Kamber, Catia Guerreiro  
+**Backend:** Elena Ryser, Cenia Revel  
 **Modul:** Interaktive Medien III (IM3)
-
-<!-- Falls gewünscht ergänzen: Teammitglieder, Semester, Projekt-URL und GitHub-Repository -->

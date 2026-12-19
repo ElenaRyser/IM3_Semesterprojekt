@@ -15,6 +15,8 @@
  * - $dogImageData: Geprüfte Bild-URLs (imageUrl, validated)
  */
 
+declare(strict_types=1);
+
 // ============================================================================
 // 1. ROHDATEN AUS DEN EXTRACTS HOLEN
 // ============================================================================
@@ -28,19 +30,63 @@ $dogImageUrlsRaw = include __DIR__ . '/extract_image_dog.php';
 // 2. HILFSFUNKTIONEN
 // ============================================================================
 
-function toInt(string $value): ?int {
+/**
+ * Wandelt einen Text aus der CSV in eine Zahl um.
+ * Leere Felder ergeben null statt 0, damit fehlende Werte erkennbar bleiben.
+ */
+function toInt(string $value): ?int
+{
     $cleaned = trim($value);
-    if ($cleaned === '' || $cleaned === null) {
+    if ($cleaned === '') {
         return null;
     }
     return (int) $cleaned;
 }
 
-function getMonthKey(int $year, int $month): string {
-    return "{$year}-{$month}";
+/**
+ * Schreibt die Werte einer CSV-Spalte in die Monatstabelle.
+ *
+ * Alle drei CSV-Dateien haben Year und Month. Die Funktion legt pro Monat
+ * einen Eintrag an (falls es ihn noch nicht gibt) und trägt den Wert aus
+ * $sourceColumn in das Feld $targetField ein. So wird die Logik nur einmal
+ * geschrieben, aber für alle drei Dateien verwendet.
+ *
+ * @param array  $monthlyDataMap Monatstabelle, Schlüssel "Jahr-Monat" (wird verändert)
+ * @param array  $rawRows        Zeilen aus einem Extract
+ * @param string $sourceColumn   Spalte in der CSV, z. B. 'Total'
+ * @param string $targetField    Feld in der Datenbank, z. B. 'dogsInLand'
+ */
+function addMonthlyValues(array &$monthlyDataMap, array $rawRows, string $sourceColumn, string $targetField): void
+{
+    foreach ($rawRows as $row) {
+        $year = toInt($row['Year']);
+        $month = toInt($row['Month']);
+
+        if ($year === null || $month === null) {
+            continue;
+        }
+
+        $key = "{$year}-{$month}";
+
+        if (!isset($monthlyDataMap[$key])) {
+            $monthlyDataMap[$key] = [
+                'year' => $year,
+                'month' => $month,
+                'dogsInLand' => null,
+                'dogsInShelter' => null,
+                'dogShelters' => null,
+            ];
+        }
+
+        $monthlyDataMap[$key][$targetField] = toInt($row[$sourceColumn]);
+    }
 }
 
-function hasImageExtension(string $url): bool {
+/**
+ * Prüft, ob die URL auf eine Bilddatei (jpg, jpeg, png) zeigt.
+ */
+function hasImageExtension(string $url): bool
+{
     $extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
     return in_array($extension, ['jpg', 'jpeg', 'png'], true);
 }
@@ -49,7 +95,8 @@ function hasImageExtension(string $url): bool {
  * Prüft mit HEAD-Requests, ob die Bilder erreichbar sind.
  * Die Anfragen laufen parallel (curl_multi), darum dauert das nur wenige Sekunden.
  */
-function filterReachableImages(array $urls): array {
+function filterReachableImages(array $urls): array
+{
     $multi = curl_multi_init();
     curl_multi_setopt($multi, CURLMOPT_MAX_TOTAL_CONNECTIONS, 20);
 
@@ -85,87 +132,19 @@ function filterReachableImages(array $urls): array {
 // 3. MONATSDATEN TRANSFORMIEREN
 // ============================================================================
 
+// Die drei CSV-Dateien nach Jahr und Monat zusammenführen.
+// Achtung: Die Spalte AnimalCentre bedeutet in den beiden Tierheim-Dateien
+// etwas anderes (Anzahl Hunde bzw. Anzahl Heime).
 $monthlyDataMap = [];
+addMonthlyValues($monthlyDataMap, $dogsInLandRaw, 'Total', 'dogsInLand');
+addMonthlyValues($monthlyDataMap, $dogsInShelterRaw, 'AnimalCentre', 'dogsInShelter');
+addMonthlyValues($monthlyDataMap, $dogSheltersRaw, 'AnimalCentre', 'dogShelters');
 
-foreach ($dogsInLandRaw as $row) {
-    $year = toInt($row['Year']);
-    $month = toInt($row['Month']);
-    $total = toInt($row['Total']);
-
-    if ($year === null || $month === null) {
-        continue;
-    }
-
-    $key = getMonthKey($year, $month);
-
-    if (!isset($monthlyDataMap[$key])) {
-        $monthlyDataMap[$key] = [
-            'year' => $year,
-            'month' => $month,
-            'dogsInLand' => null,
-            'dogsInShelter' => null,
-            'dogShelters' => null,
-        ];
-    }
-
-    $monthlyDataMap[$key]['dogsInLand'] = $total;
-}
-
-foreach ($dogsInShelterRaw as $row) {
-    $year = toInt($row['Year']);
-    $month = toInt($row['Month']);
-    $animalCentre = toInt($row['AnimalCentre']);
-
-    if ($year === null || $month === null) {
-        continue;
-    }
-
-    $key = getMonthKey($year, $month);
-
-    if (!isset($monthlyDataMap[$key])) {
-        $monthlyDataMap[$key] = [
-            'year' => $year,
-            'month' => $month,
-            'dogsInLand' => null,
-            'dogsInShelter' => null,
-            'dogShelters' => null,
-        ];
-    }
-
-    $monthlyDataMap[$key]['dogsInShelter'] = $animalCentre;
-}
-
-foreach ($dogSheltersRaw as $row) {
-    $year = toInt($row['Year']);
-    $month = toInt($row['Month']);
-    $animalCentre = toInt($row['AnimalCentre']);
-
-    if ($year === null || $month === null) {
-        continue;
-    }
-
-    $key = getMonthKey($year, $month);
-
-    if (!isset($monthlyDataMap[$key])) {
-        $monthlyDataMap[$key] = [
-            'year' => $year,
-            'month' => $month,
-            'dogsInLand' => null,
-            'dogsInShelter' => null,
-            'dogShelters' => null,
-        ];
-    }
-
-    $monthlyDataMap[$key]['dogShelters'] = $animalCentre;
-}
-
+// Chronologisch sortieren: zuerst nach Jahr, dann nach Monat
 $monthlyDogData = array_values($monthlyDataMap);
-usort($monthlyDogData, function($a, $b) {
-    if ($a['year'] !== $b['year']) {
-        return $a['year'] <=> $b['year'];
-    }
-    return $a['month'] <=> $b['month'];
-});
+usort($monthlyDogData, fn(array $a, array $b): int =>
+    [$a['year'], $a['month']] <=> [$b['year'], $b['month']]
+);
 
 // ============================================================================
 // 4. BILD-URLs PRÜFEN

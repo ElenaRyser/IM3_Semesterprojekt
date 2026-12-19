@@ -2,31 +2,18 @@
 /**
  * Extract: Registrierte Tierheime (CSV)
  *
- * Liest data/animal_shelters.csv und gibt jede Zeile als assoziatives Array zurück.
- * Leere Zeilen werden übersprungen, Spaltennamen ohne Leerzeichen.
+ * Liest data/animal_shelters.csv mit readCsv() aus extract_helpers.php.
+ * Die Spalte AnimalCentre enthält hier die Anzahl registrierter Tierheime.
  *
- * Rückgabe: [['Year' => '2016', 'Month' => '1', 'AnimalCentre' => '...'], ...]
+ * Rückgabe: [['Year' => '2016', 'Month' => '1', 'AnimalCentre' => '9'], ...]
  */
 
-$handle = fopen(__DIR__ . '/../data/animal_shelters.csv', 'r');
+declare(strict_types=1);
 
-// Erste Zeile = Spaltennamen
-$header = array_map('trim', fgetcsv($handle, null, ',', '"', ''));
+require_once __DIR__ . '/extract_helpers.php';
 
-$animalShelters = [];
-while (($row = fgetcsv($handle, null, ',', '"', '')) !== false) {
-    if ($row[0] === '' || $row[0] === null) {
-        continue; // leere Zeile
-    }
-    $animalShelters[] = array_combine($header, $row);
-}
-fclose($handle);
+$animalShelters = readCsv('animal_shelters.csv');
 
-// Direkt im Browser geöffnet: Daten zur Kontrolle anzeigen
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) {
-    header('Content-Type: text/plain; charset=utf-8');
-    print_r($animalShelters);
-    echo count($animalShelters) . " Zeilen\n";
-}
+showIfCalledDirectly(__FILE__, $animalShelters, 'Zeilen');
 
 return $animalShelters;
