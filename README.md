@@ -21,12 +21,12 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 
 1. **Prolog – Das Bild im Kopf:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime und Medienberichte nach der Pandemie. Eine Schätzfrage: Wie hat sich die Zahl der Hunde in Schweizer Tierheimen seit 2018 verändert?
 2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 501’000 Ende 2018 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
-3. **Kapitel 2 – Die falsche Spur:** Die Zahl der registrierten Tierheime stieg von 11 (2016) auf 91 (2025). Die Statistik beginnt aber erst mit der Hundedatenbank AMICUS am 1.1.2016. Der Anstieg zeigt deshalb vor allem, wie die Heime nach und nach erfasst wurden. Ab 2018 gerechnet schrumpft er von +727 % auf +117 %. Auch «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist darum kein Beleg für Entlastung.
+3. **Kapitel 2 – Die falsche Spur:** Ist der Rückgang nur ein Zählfehler? Die Statistik beginnt mit der Hundedatenbank AMICUS am 1.1.2016, seither wurden laufend Heime erfasst: 11 (2016), 42 (2018), 91 (2025). Obwohl sich die Zahl der erfassten Heime seit 2018 mehr als verdoppelt hat, ist die Zahl der Hunde im Heim um rund 40 % gesunken. Das spricht dafür, dass der Rückgang echt ist. «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist darum kein Beleg für Entlastung.
 4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht weniger Arbeit bedeutet.
 5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, entspannt hat sich die Lage dadurch nicht.
 6. **Fazit – Der Zwinger ist leerer, aber nicht leichter:** Was die Daten zeigen, was sie nicht zeigen und was das für die Heime heisst.
 
-Die Website ist als fortlaufende Data Story aufgebaut. Sie kombiniert Texte, Kennzahlen und Diagramme. Einzelne Animationen können erneut abgespielt werden.
+Die Website ist als fortlaufende Data Story aufgebaut. Sie kombiniert Texte, Kennzahlen und Diagramme.
 
 ## Schwierigkeiten
 
@@ -247,6 +247,6 @@ Dabei gelten folgende Grenzen:
 
 **Projekt:** Spurensuche  
 **Studiengang:** Multimedia Production, FHGR  
-**Frontend:** Lea Kamber, Catia Guerreiro  
+**Frontend:** Lea Kamber, Cátia Guerreiro  
 **Backend:** Elena Ryser, Cenia Revel  
 **Modul:** Interaktive Medien III (IM3)
