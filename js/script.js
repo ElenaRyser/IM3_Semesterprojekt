@@ -194,7 +194,7 @@ function setupChart(canvasId, createChart) {
 
 /* --- Daten: Platzhalter, bis php/unload.php geladen ist (werden dann ersetzt) --- */
 let rows2018 = [
-    { year: 2018, registered_dogs: 502308, total_dogs_shelter: 2156, animal_shelter: 42 },
+    { year: 2018, registered_dogs: 500942, total_dogs_shelter: 2156, animal_shelter: 42 },
     { year: 2025, registered_dogs: 552538, total_dogs_shelter: 1288, animal_shelter: 91 },
 ];
 let realChange = -40;   // Veränderung der Heimhunde seit 2018, für die Schätzfrage
@@ -534,7 +534,10 @@ function buildTrail() {
     const pad = 22;
     const scrolly = document.querySelector('.scrolly');
     const stepsBox = scrolly.querySelector('.steps').getBoundingClientRect();
-    const simBox = scrolly.querySelector('.sim').getBoundingClientRect();
+    const chartScrolly = document.querySelector('.chart-scrolly');
+    // Grafik und Karten nebeneinander (Desktop)?
+    const chartSideBySide = chartScrolly.querySelector('.chart-steps').getBoundingClientRect().left >
+        chartScrolly.querySelector('figure').getBoundingClientRect().right;
 
     // Text zählt Zeile für Zeile (nur so breit wie der Text wirklich ist), Kästen als Ganzes
     const isText = (element) => element.matches('p, h1, h2, h3, li, label') && !element.matches('.info-card');
@@ -542,6 +545,7 @@ function buildTrail() {
     const blocks = [];
     document.querySelectorAll(selector).forEach(element => {
         if (scrolly.contains(element)) return;   // Simulation: eigene Regel weiter unten
+        if (chartSideBySide && element.closest('.chart-scrolly figure, .chart-scrolly .info-card')) return;   // Kapitel 1: ebenso
         if (isText(element) && element.closest('figure, .info-card, .list-card, details, .polaroids, .sim')) return;
 
         let rects = [element.getBoundingClientRect()];
@@ -567,6 +571,22 @@ function buildTrail() {
         blocks.push({ left: -1, right: middle - 30, top: pageY(firstCard) - 60, bottom: pageY(box) + box.height });
         blocks.push({ left: middle + 30, right: width + 1, top: pageY(box), bottom: pageY(box) + box.height });
         scrolly.querySelectorAll('.info-card').forEach(card => {
+            const r = card.getBoundingClientRect();
+            cards.push({ left: r.left - 16, right: r.right + 16, top: pageY(r) - 30, bottom: pageY(r) + r.height + 30 });
+        });
+    }
+
+    // Kapitel 1: ebenfalls gerade nach unten durch die Mitte der Kartenspalte (Karten rechts, Grafik links)
+    if (chartSideBySide) {
+        const stepsCol = chartScrolly.querySelector('.chart-steps').getBoundingClientRect();
+        const middle = stepsCol.left + stepsCol.width / 2;
+        const box = chartScrolly.getBoundingClientRect();
+        const firstCard = chartScrolly.querySelector('.info-card').getBoundingClientRect();
+        const lastCard = [...chartScrolly.querySelectorAll('.info-card')].pop().getBoundingClientRect();
+        const bottom = pageY(lastCard) + lastCard.height + 30;
+        blocks.push({ left: -1, right: middle - 30, top: pageY(box), bottom: bottom });
+        blocks.push({ left: middle + 30, right: width + 1, top: pageY(firstCard) - 60, bottom: bottom });
+        chartScrolly.querySelectorAll('.info-card').forEach(card => {
             const r = card.getBoundingClientRect();
             cards.push({ left: r.left - 16, right: r.right + 16, top: pageY(r) - 30, bottom: pageY(r) + r.height + 30 });
         });

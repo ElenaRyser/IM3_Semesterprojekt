@@ -960,7 +960,7 @@ input[type="range"] {
 .scrolly .sim {
     order: 2;
     position: sticky;
-    top: calc(var(--head) + 12px);
+    top: calc(var(--head, 72px) + 12px);
 }
 
 .sim canvas {
@@ -1781,7 +1781,7 @@ body.is-compact {
 
 /* --- Kapitel 1 als Scrollytelling: Grafik bleibt stehen, Textkarten scrollen vorbei --- */
 .chapter-intro {
-    max-width: 40em;
+    max-width: none;   /* Einleitung über die ganze Breite */
 }
 
 .chart-scrolly {
@@ -1790,7 +1790,7 @@ body.is-compact {
 
 .chart-scrolly > figure {
     position: sticky;
-    top: calc(var(--head) + 16px);
+    top: calc(var(--head, 74px) + 16px);
 }
 
 .chart-step {
