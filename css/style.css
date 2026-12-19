@@ -411,12 +411,12 @@ sup a {
 }
 
 .nav {
-    /* Das Menü bleibt beim Scrollen oben rechts stehen, das Logo scrollt weg */
+    /* Kapitel-Menü: klappt unter dem Menü-Knopf auf (Details weiter unten) */
     position: fixed;
     top: 14px;
-    right: max(var(--s2), calc((100vw - 1120px) / 2 + var(--s2)));
+    right: max(var(--s2), calc((100% - 1120px) / 2 + var(--s2)));   /* 100% = Fensterbreite ohne Scrollbalken: bündig mit den Kästen */
     z-index: 20;
-    max-width: calc(100vw - 2 * var(--s2));
+    max-width: calc(100% - 2 * var(--s2));
     padding: 4px;
     background: rgba(251, 248, 243, 0.92);
     backdrop-filter: blur(10px);
@@ -845,29 +845,8 @@ sup a {
     opacity: 0.75;
 }
 
-.toggles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: var(--s1);
-}
 
-.toggle {
-    padding: 6px 14px;
-    font: inherit;
-    font-size: var(--fs-h4);
-    font-weight: 500;
-    color: inherit;
-    background: transparent;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-}
 
-.toggle[aria-pressed="true"] {
-    color: var(--bordeaux);
-    background: var(--cream);
-    border-color: var(--cream);
-}
 
 .kpi-pills {
     display: grid;
@@ -981,7 +960,7 @@ input[type="range"] {
 .scrolly .sim {
     order: 2;
     position: sticky;
-    top: 84px;
+    top: calc(var(--head) + 12px);
 }
 
 .sim canvas {
@@ -1261,62 +1240,6 @@ details p {
         grid-template-columns: 1fr;
     }
 
-    /* Burger-Menü: runder Knopf oben rechts, Kapitel klappen darunter auf */
-    .menu-button {
-        position: fixed;
-        top: 12px;
-        right: 12px;
-        z-index: 25;
-        display: grid;
-        place-content: center;
-        gap: 5px;
-        width: 48px;
-        height: 48px;
-        padding: 0;
-        background: rgba(251, 248, 243, 0.95);
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        box-shadow: 0 8px 24px -14px rgba(59, 15, 15, 0.45);
-    }
-
-    .menu-button span {
-        display: block;
-        width: 20px;
-        height: 2px;
-        background: var(--bordeaux);
-        border-radius: 2px;
-        transition: transform 0.25s, opacity 0.2s;
-    }
-
-    .menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    .nav {
-        top: 68px;
-        right: 12px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
-        padding: 8px;
-        border-radius: 20px;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-8px);
-        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-    }
-
-    .nav.is-open {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-    }
-
-    .nav a {
-        padding: 10px 18px;
-        font-size: 16px;
-    }
-
     /* Start: weniger Leerraum, Titel und Foto näher zusammen */
     .hero {
         padding-top: 40px;
@@ -1355,7 +1278,7 @@ details p {
     }
 
     .logo {
-        font-size: 0;
+        font-size: 18px;   /* Titel «Spurensuche» auch auf dem Handy sichtbar */
     }
 
     .logo .icon {
@@ -1507,6 +1430,7 @@ details p {
 
 .swatch--peach { background: var(--orange-light); }
 .swatch--cream { background: var(--cream); }
+.swatch--bar { height: 12px; width: 14px; background: rgba(243, 239, 231, 0.35); }
 
 /* Zusatzinfo auf dunklem Hintergrund */
 .section--brown details {
@@ -1533,106 +1457,170 @@ details p {
     display: none;
 }
 
+.progress {
+    --p: 0;   /* gelesener Anteil der Seite, script.js setzt den Wert */
+}
+
+/* ==========================================================================
+       Kopf auf allen Bildschirmen: Logo, Menü-Knopf und Leselinie mit Pfote
+   ========================================================================== */
+/* Burger-Menü: runder Knopf oben rechts, Kapitel klappen darunter auf */
+.menu-button {
+    position: fixed;
+    top: 12px;
+    right: max(12px, calc((100% - 1120px) / 2 + var(--s2)));   /* bündig mit den Kästen */
+    z-index: 25;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: rgba(251, 248, 243, 0.95);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    box-shadow: 0 8px 24px -14px rgba(59, 15, 15, 0.45);
+}
+
+.menu-button span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--bordeaux);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.2s;
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-button[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav {
+    top: 68px;
+    right: max(12px, calc((100% - 1120px) / 2 + var(--s2)));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.nav a {
+    padding: 10px 18px;
+    font-size: 16px;
+}
+
+/* Kopf bleibt oben stehen: Logo, Menü-Knopf und darunter die Leselinie mit Pfote.
+   Beim Runterscrollen klappt der Kopf weg, nur Linie und Kapitel bleiben (body.is-compact).
+   script.js setzt --p = gelesener Anteil der Seite */
+body {
+    --head: 74px;
+    padding-top: 74px;
+}
+
+body.is-compact {
+    --head: 46px;
+}
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 6px 0 20px;
+    background: rgba(243, 239, 231, 0.95);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+}
+
+.is-compact .site-header {
+    transform: translateY(-100%);
+}
+
+.menu-button {
+    top: 6px;
+}
+
+.nav {
+    top: 82px;
+}
+
+.section {
+    scroll-margin-top: 74px;   /* Kapitel-Links landen unter dem Kopf */
+}
+
+.progress {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    z-index: 31;
+    display: block;
+    padding: 6px max(20px, calc((100% - 1120px) / 2 + var(--s2))) 0;
+    pointer-events: none;
+    transition: top 0.3s, padding 0.3s;
+}
+
+.is-compact .progress {
+    top: 0;
+    padding: 14px max(20px, calc((100% - 1120px) / 2 + var(--s2))) 6px;
+    background: rgba(243, 239, 231, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.progress-track {
+    position: relative;
+    display: block;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+}
+
+.progress-bar {
+    display: block;
+    width: calc(var(--p) * 100%);
+    height: 100%;
+    background: var(--orange);
+    border-radius: 2px;
+}
+
+.progress-paw {
+    position: absolute;
+    top: -6px;
+    left: calc(var(--p) * 100%);
+    width: 16px;
+    height: 16px;
+    fill: var(--orange);
+    transform: translateX(-50%);   /* Pfote aufrecht */
+}
+
+/* «Kapitel 1 von 4» nur im eingeklappten Kopf */
+.progress-label {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--muted);
+}
+
+.is-compact .progress-label {
+    display: block;
+}
+
+
 @media (max-width: 860px) {
-    /* Kopf bleibt oben stehen: Logo, Menü-Knopf und darunter die Leselinie mit Pfote.
-       Beim Runterscrollen klappt der Kopf weg, nur Linie und Kapitel bleiben (body.is-compact).
-       script.js setzt --p = gelesener Anteil der Seite */
-    body {
-        --head: 74px;
-        padding-top: 74px;
-    }
-
-    body.is-compact {
-        --head: 46px;
-    }
-
-    .site-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        padding: 6px 0 20px;
-        background: rgba(243, 239, 231, 0.95);
-        backdrop-filter: blur(10px);
-        transition: transform 0.3s;
-    }
-
-    .is-compact .site-header {
-        transform: translateY(-100%);
-    }
-
-    .menu-button {
-        top: 6px;
-    }
-
-    .nav {
-        top: 82px;
-    }
-
-    .section {
-        scroll-margin-top: 74px;   /* Kapitel-Links landen unter dem Kopf */
-    }
-
-    .progress {
-        position: fixed;
-        top: 54px;
-        left: 0;
-        right: 0;
-        z-index: 31;
-        display: block;
-        padding: 6px 20px 0;
-        pointer-events: none;
-        transition: top 0.3s, padding 0.3s;
-    }
-
-    .is-compact .progress {
-        top: 0;
-        padding: 14px 20px 6px;
-        background: rgba(243, 239, 231, 0.95);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-    }
-
-    .progress-track {
-        position: relative;
-        display: block;
-        height: 4px;
-        background: var(--line);
-        border-radius: 2px;
-    }
-
-    .progress-bar {
-        display: block;
-        width: calc(var(--p, 0) * 100%);
-        height: 100%;
-        background: var(--orange);
-        border-radius: 2px;
-    }
-
-    .progress-paw {
-        position: absolute;
-        top: -6px;
-        left: calc(var(--p, 0) * 100%);
-        width: 16px;
-        height: 16px;
-        fill: var(--orange);
-        transform: translateX(-50%) rotate(90deg);
-    }
-
-    /* «Kapitel 1 von 4» nur im eingeklappten Kopf */
-    .progress-label {
-        display: none;
-        margin-top: 6px;
-        font-size: 13px;
-        font-weight: 500;
-        line-height: 1.2;
-        color: var(--muted);
-    }
-
-    .is-compact .progress-label {
-        display: block;
-    }
-
     /* Polaroids als Stapel: zwei Fotos schauen schräg hinter dem vorderen hervor */
     .polaroid--left,
     .polaroid--right {
@@ -1781,5 +1769,174 @@ details p {
 
     .polaroid-note {
         left: calc(var(--stack-w) / 2);
+    }
+}
+
+/* Kapitel 3: Grafik schmaler, Text breiter, damit der Text nicht so lang wird */
+@media (min-width: 861px) {
+    #aufloesung .split--flip {
+        grid-template-columns: 5fr 7fr;
+    }
+}
+
+/* --- Kapitel 1 als Scrollytelling: Grafik bleibt stehen, Textkarten scrollen vorbei --- */
+.chapter-intro {
+    max-width: 40em;
+}
+
+.chart-scrolly {
+    margin-top: var(--s2);
+}
+
+.chart-scrolly > figure {
+    position: sticky;
+    top: calc(var(--head) + 16px);
+}
+
+.chart-step {
+    display: flex;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.chart-step .info-card {
+    margin: 0;
+    border-left: 5px solid var(--line);
+    opacity: 0.55;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+
+.chart-step.is-active .info-card {
+    border-left-color: var(--orange);
+    opacity: 1;
+}
+
+#legend-heim {
+    transition: opacity 0.3s;
+}
+
+.chart-source--mobile {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    /* Grafik klebt unter dem Kopf, die Karten scrollen darunter durch */
+    .split > figure.chart-card.chart-card--brown:is(.chart-scrolly > figure) {
+        order: -1;
+        top: var(--head);
+        z-index: 2;
+        margin: 0 calc(-1 * var(--s2));
+        padding: 18px var(--s2) 14px;
+        border-radius: 0 0 24px 24px;
+        box-shadow: 0 14px 24px -18px rgba(74, 40, 25, 0.7);
+    }
+
+    .chart-scrolly .chart-box {
+        height: 180px;
+        margin: 6px 0;
+    }
+
+    .chart-scrolly .chart-label {
+        margin-bottom: 0;
+    }
+
+    .chart-scrolly .chart-legend {
+        gap: 4px 14px;
+        margin-top: 4px;
+        font-size: 13px;
+    }
+
+    .chart-scrolly figure .chart-source {
+        display: none;
+    }
+
+    .chart-source--mobile {
+        display: block;
+    }
+
+    .chart-steps {
+        position: relative;
+        z-index: 1;
+    }
+
+    .chart-step {
+        min-height: 75vh;
+        align-items: flex-end;
+        padding-bottom: 8vh;
+    }
+}
+
+/* Kapitel 1: kurze Quelle, Details zum Startjahr zum Aufklappen */
+.chart-note {
+    margin: 6px 0 0;
+    padding: 0;
+    font-size: var(--fs-h4);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    opacity: 0.85;
+}
+
+.chart-note summary {
+    display: inline;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.chart-note summary::after {
+    content: none;
+}
+
+.chart-note p {
+    margin: 6px 0 0;
+}
+
+/* Frage am Ende von Kapitel 1 dort, wo das Auge nach der letzten Karte ist */
+.chart-steps .question {
+    margin: 0 0 var(--s2);
+}
+
+/* Kapitel 4: die drei Hürden sichtbar statt aufklappbar */
+.hurdles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s2);
+    margin: 0 0 var(--s2);
+    padding: 0;
+    list-style: none;
+}
+
+.hurdles li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hurdles .icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--orange);
+}
+
+.hurdles p {
+    margin: 0;
+}
+
+.hurdles strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display), sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--bordeaux);
+}
+
+@media (max-width: 860px) {
+    .hurdles {
+        grid-template-columns: 1fr;
     }
 }

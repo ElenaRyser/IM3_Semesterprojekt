@@ -60,10 +60,6 @@ function setText(id, text) {
     document.getElementById(id).textContent = text;
 }
 
-function pressButton(buttons, active) {
-    buttons.forEach(button => button.setAttribute('aria-pressed', button === active));
-}
-
 
 /* --- Grundeinstellungen für alle Grafiken --- */
 Chart.defaults.font.family = 'Roboto, sans-serif';
@@ -201,34 +197,33 @@ let rows2018 = [
     { year: 2018, registered_dogs: 502308, total_dogs_shelter: 2156, animal_shelter: 42 },
     { year: 2025, registered_dogs: 552538, total_dogs_shelter: 1288, animal_shelter: 91 },
 ];
-let shelterRows = [
-    { year: 2016, animal_shelter: 11 },
-    { year: 2018, animal_shelter: 42 },
-    { year: 2025, animal_shelter: 91 },
-];
 let realChange = -40;   // Veränderung der Heimhunde seit 2018, für die Schätzfrage
 let tipp = null;        // Tipp aus der Schätzfrage
 
 
 /* --- Grafik 1: Der Widerspruch (Veränderung seit 2018 in %) --- */
-function createWiderspruchChart() {
+// Scrollytelling: Schritt 1 nur Schweiz, Schritt 2 dazu die Tierheime, Schritt 3 dazu der Tipp
+let chartStep = 1;
+
+function createWiderspruchChart(animate = true) {
     const base = rows2018[0];
     const lastIndex = rows2018.length - 1;
     const land = rows2018.map(row => percentChange(base.registered_dogs, row.registered_dogs));
     const heim = rows2018.map(row => percentChange(base.total_dogs_shelter, row.total_dogs_shelter));
 
+    const landColor = chartStep === 2 ? 'rgba(242, 180, 138, 0.35)' : COLORS.peach;
     const labels = [
-        { datasetIndex: 0, index: lastIndex, text: formatPercent(land[lastIndex]), position: 'right', color: COLORS.peach },
-        { datasetIndex: 1, index: lastIndex, text: formatPercent(heim[lastIndex]), position: 'right' },
+        { datasetIndex: 0, index: lastIndex, text: formatPercent(land[lastIndex]), position: 'right', color: landColor },
     ];
+    if (chartStep >= 2) labels.push({ datasetIndex: 1, index: lastIndex, text: formatPercent(heim[lastIndex]), position: 'right' });
 
     /** @type {Object[]} */
     const datasets = [
-        { label: 'Hunde in der Schweiz', data: land, borderColor: COLORS.peach, backgroundColor: COLORS.peach },
-        { label: 'Hunde im Tierheim', data: heim, borderColor: COLORS.cream, backgroundColor: COLORS.cream },
+        { label: 'Hunde in der Schweiz', data: land, borderColor: landColor, backgroundColor: landColor },
+        { label: 'Hunde im Tierheim', data: heim, borderColor: COLORS.cream, backgroundColor: COLORS.cream, hidden: chartStep < 2 },
     ].map(dataset => ({ ...dataset, borderWidth: 3, tension: 0.3, pointRadius: 3 }));
 
-    if (tipp !== null) {
+    if (tipp !== null && chartStep === 3) {
         datasets.push({
             label: 'Ihr Tipp',
             data: rows2018.map((row, index) => index === lastIndex ? tipp : null),
@@ -248,6 +243,7 @@ function createWiderspruchChart() {
             layout: { padding: { top: 16, right: isSmall() ? 46 : 60 } },
             plugins: {
                 pointLabels: { labels: labels },
+                revealFromLeft: animate ? {} : false,   // ohne Aufdecken, wenn nur der Schritt wechselt
                 tooltip: {
                     callbacks: { label: (context) => `${context.dataset.label}: ${formatPercent(context.parsed.y)}` },
                 },
@@ -260,68 +256,82 @@ function createWiderspruchChart() {
     });
 }
 
-/* --- Grafik 2: Die falsche Spur (Tierheime pro Jahr) --- */
-let startYear = 2016;
-
-function barColors() {
-    return shelterRows.map((row, index) => {
-        if (row.year < startYear) return 'rgba(243, 239, 231, 0.15)';
-        if (row.year === startYear) return COLORS.orange;
-        if (index === shelterRows.length - 1) return COLORS.peach;
-        return 'rgba(243, 239, 231, 0.6)';
-    });
+function setChartStep(step) {
+    if (step === chartStep) return;
+    const before = chartStep;
+    chartStep = step;
+    document.getElementById('legend-heim').style.opacity = step >= 2 ? '1' : '0.3';
+    if (!Chart.getChart('chart-widerspruch')) return;
+    // Die Heim-Linie zeichnet sich beim ersten Mal von links nach rechts ein, sonst nur umschalten
+    if (before === 1 && step === 2) drawChart('chart-widerspruch', createWiderspruchChart);
+    else drawChart('chart-widerspruch', () => createWiderspruchChart(false));
 }
 
-function updateHeimeText() {
-    const start = shelterRows.find(row => row.year === startYear);
-    const last = shelterRows[shelterRows.length - 1];
+function updateTippText() {
+    setText('tipp-text', tipp === null
+        ? 'Haben Sie im Prolog geschätzt? Dann sehen Sie Ihren Tipp hier neben der echten Kurve.'
+        : `Ihr Tipp aus dem Prolog: ${formatPercent(tipp)}. Tatsächlich sind es ${formatPercent(realChange)}, obwohl es im Land mehr Hunde gibt.`);
+}
 
-    setText('heime-prozent', formatPercent(percentChange(start.animal_shelter, last.animal_shelter)));
-    setText('heime-text', `von ${start.animal_shelter} auf ${last.animal_shelter} Heime`);
+const chartSteps = document.querySelectorAll('.chart-step');
+const chartStepObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        chartSteps.forEach(other => other.classList.toggle('is-active', other === entry.target));
+        setChartStep(Number(entry.target.dataset.step));
+    });
+}, { rootMargin: '-60% 0px -35% 0px' });   // aktiv, sobald eine Karte die Linie bei 60 % der Bildschirmhöhe erreicht
+
+chartSteps.forEach(step => chartStepObserver.observe(step));
+document.getElementById('legend-heim').style.opacity = '0.3';   // Schritt 1: Tierheim-Linie noch nicht da
+
+/* --- Grafik 2: Die falsche Spur (erfasste Heime steigen, Hunde im Heim sinken) --- */
+function updateHeimeText() {
+    const first = rows2018[0];
+    const last = rows2018[rows2018.length - 1];
+    const factor = (last.animal_shelter / first.animal_shelter).toFixed(1).replace('.', ',');
+
+    setText('heime-faktor', `×${factor}`);
+    setText('heime-text', `mehr erfasste Heime, aber ${formatPercent(percentChange(first.total_dogs_shelter, last.total_dogs_shelter))} Hunde im Heim`);
 }
 
 function createHeimeChart() {
-    const values = shelterRows.map(row => row.animal_shelter);
+    const heime = rows2018.map(row => row.animal_shelter);
+    const hunde = rows2018.map(row => row.total_dogs_shelter);
+    const lastIndex = rows2018.length - 1;
 
     return new Chart(document.getElementById('chart-heime'), {
         type: 'bar',
         data: {
-            labels: shelterRows.map(row => row.year),
-            datasets: [{ data: values, backgroundColor: barColors(), borderRadius: 4 }],
+            labels: rows2018.map(row => row.year),
+            datasets: [
+                { type: 'bar', label: 'Erfasste Heime', data: heime, yAxisID: 'y', backgroundColor: 'rgba(243, 239, 231, 0.35)', borderRadius: 4, order: 2 },
+                { type: 'line', label: 'Hunde im Heim', data: hunde, yAxisID: 'y2', borderColor: COLORS.peach, backgroundColor: COLORS.peach, borderWidth: 3, tension: 0.3, pointRadius: 3, order: 1 },
+            ],
         },
         options: {
-            layout: { padding: { top: 50 } },
+            layout: { padding: { top: 24, right: isSmall() ? 8 : 16 } },
             plugins: {
                 pointLabels: {
                     labels: [
-                        ...values.map((value, index) => ({ index: index, text: String(value), position: 'above' })),
-                        // auf dem Handy zu eng: dort erklären die Schilder unter der Grafik den AMICUS-Start
-                        ...(isSmall() ? [] : [{ index: 0, text: 'AMICUS-Start', position: 'high', color: COLORS.peach }]),
+                        { datasetIndex: 0, index: 0, text: `${heime[0]} Heime`, position: 'aboveRight' },
+                        { datasetIndex: 0, index: lastIndex, text: `${heime[lastIndex]} Heime`, position: 'aboveLeft' },
+                        { datasetIndex: 1, index: 0, text: `${formatNumber(hunde[0])} Hunde`, position: 'aboveRight', color: COLORS.peach },
+                        { datasetIndex: 1, index: lastIndex, text: `${formatNumber(hunde[lastIndex])} Hunde`, position: 'belowLeft', color: COLORS.peach },
                     ],
                 },
-                tooltip: { callbacks: { label: (context) => `${context.parsed.y} Tierheime` } },
+                tooltip: {
+                    callbacks: { label: (context) => context.datasetIndex === 0 ? `${context.parsed.y} erfasste Heime` : `${formatNumber(context.parsed.y)} Hunde im Heim` },
+                },
             },
             scales: {
                 x: { grid: { display: false }, ticks: { maxRotation: 0, callback: function (value) { return shortYear(this.getLabelForValue(value)); } } },
                 y: yAxis(0, 100, 25),
+                y2: { position: 'right', min: 0, max: 2500, ticks: { stepSize: 500, color: COLORS.peach, callback: formatNumber }, grid: { display: false }, border: { display: false } },
             },
         },
     });
 }
-
-const startButtons = document.querySelectorAll('[data-start]');
-
-startButtons.forEach(button => button.addEventListener('click', () => {
-    startYear = Number(button.dataset.start);
-    pressButton(startButtons, button);
-    updateHeimeText();
-
-    const chart = Chart.getChart('chart-heime');
-    if (!chart) return;
-
-    chart.data.datasets[0].backgroundColor = barColors();
-    chart.update('none');
-}));
 
 
 /* --- Grafik 3: Die Auflösung (Aufnahmen STS vs. Bestand) --- */
@@ -361,7 +371,7 @@ function createStsChart() {
                 tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${formatNumber(context.parsed.x)}` } },
             },
             scales: {
-                x: { stacked: true, max: 2500, ticks: { stepSize: 500, callback: formatNumber }, grid: { color: COLORS.grid }, border: { display: false } },
+                x: { stacked: true, max: 2500, ticks: { stepSize: 1000, callback: formatNumber }, grid: { color: COLORS.grid }, border: { display: false } },
                 y: { stacked: true, grid: { display: false } },
             },
         },
@@ -401,7 +411,8 @@ document.getElementById('guess-button').addEventListener('click', (event) => {
     echo.textContent = `Ihr Tipp im Prolog: ${formatPercent(tipp)}. Beim Bestand sind es ${formatPercent(realChange)}. Die Aufnahmen erzählen eine andere Geschichte.`;
     echo.hidden = false;
 
-    if (Chart.getChart('chart-widerspruch')) drawChart('chart-widerspruch', createWiderspruchChart);
+    updateTippText();
+    if (Chart.getChart('chart-widerspruch')) drawChart('chart-widerspruch', () => createWiderspruchChart(false));
 
     document.getElementById('guess-replay').hidden = false;
 });
@@ -421,7 +432,8 @@ document.getElementById('guess-replay').addEventListener('click', (event) => {
     document.getElementById('guess-echo').hidden = true;
     event.currentTarget.hidden = true;
 
-    if (Chart.getChart('chart-widerspruch')) drawChart('chart-widerspruch', createWiderspruchChart);
+    updateTippText();
+    if (Chart.getChart('chart-widerspruch')) drawChart('chart-widerspruch', () => createWiderspruchChart(false));
 });
 
 
@@ -592,7 +604,12 @@ function buildTrail() {
 
     const wave = (y) => width / 2 + Math.sin(y / 600) * width * 0.42;
     const contentLeft = Math.max(0, (width - 1120) / 2);
-    const inMargin = (x) => x < contentLeft + 20 || x > width - contentLeft - 20;
+    // Beim Titel der Simulation darf die Spur links am Rand vorbei, damit sie nicht
+    // rechts um den langen Titel herum muss und dann quer über die Seite springt
+    const simTitle = document.querySelector('#simulation h2').getBoundingClientRect();
+    const firstCardTop = pageY(scrolly.querySelector('.info-card').getBoundingClientRect());
+    const nearSimTitle = (y) => y > pageY(simTitle) - 2 * rowGap && y < firstCardTop;
+    const inMargin = (x, y) => !nearSimTitle(y) && (x < contentLeft + 20 || x > width - contentLeft - 20);
 
     // Weg suchen. Zustand: Spalte + letzte Richtung (0 links, 1 gerade, 2 rechts).
     // Ein Richtungswechsel links ↔ rechts kostet viel: so gibt es Bögen statt Zickzack.
@@ -605,7 +622,7 @@ function buildTrail() {
 
         cols.forEach((x, c) => {
             if (!free[r][c]) return;
-            const here = Math.abs(x - wave(y)) * 0.4 + (inMargin(x) ? 400 : 0) + Math.max(0, 200 - clearance[r][c]) * 4;
+            const here = Math.abs(x - wave(y)) * 0.4 + (inMargin(x, y) ? 400 : 0) + Math.max(0, 200 - clearance[r][c]) * 4;
 
             if (r === 0) {
                 // erste Pfote möglichst direkt unter dem Knopf
@@ -1046,7 +1063,6 @@ try {
     const last = december[december.length - 1];
 
     rows2018 = since2018;
-    shelterRows = december;
     realChange = Math.round(percentChange(since2018[0].total_dogs_shelter, last.total_dogs_shelter));
 
     setText('kpi-bestand', formatNumber(last.total_dogs_shelter));

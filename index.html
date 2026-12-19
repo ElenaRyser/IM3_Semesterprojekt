@@ -10,10 +10,10 @@
           content="Datenrecherche 2016–2025: Warum in Schweizer Tierheimen weniger Hunde registriert sind und die Heime trotzdem am Limit arbeiten.">
 
     <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/style.css?v=64">
+    <link rel="stylesheet" href="css/style.css?v=71">
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-    <script src="js/script.js?v=64" type="module"></script>
+    <script src="js/script.js?v=71" type="module"></script>
 </head>
 <body>
 
@@ -128,7 +128,7 @@
                     des Zürcher Tierheims Strubeli sprach von sogenannten «Corona-Anschaffungstieren».<sup><a href="#q3">3</a></sup>
                 </p>
                 <p class="statement statement--small">
-                    Doch bedeuten mehr Hunde in der Schweiz automatisch auch mehr Notfälle im Heim? Bevor wir die Daten zeigen, eine Frage an Sie.
+                    Doch landen bei mehr Hunden in der Schweiz automatisch auch mehr Hunde im Tierheim? Bevor wir die Daten zeigen, eine Frage an Sie.
                 </p>
             </div>
 
@@ -157,30 +157,46 @@
     </section>
 
     <section class="section section--light" id="widerspruch">
-        <div class="container split split--flip">
-            <div>
-                <p class="kicker">Kapitel 1</p>
-                <h2>In der Schweiz mehr Hunde, im Tierheim weniger</h2>
-                <p>
-                    Die Zahlen stammen von der Identitas AG. Sie betreibt im Auftrag der
-                    Kantone die nationale Hundedatenbank AMICUS, in der jeder Hund in der
-                    Schweiz registriert sein muss, auch jeder Hund im Tierheim.<sup><a href="#q9">9</a></sup>
-                </p>
-                <p>
-                    Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen: von rund 502’000 Ende 2018 auf 552’538 Ende 2025.<sup><a href="#q1">1</a></sup>
-                </p>
-                <p>
-                    Am stärksten stieg sie in den Corona-Jahren. Mehr als die Hälfte der neuen
-                    Hunde stammte aus dem Ausland: 2020 wurden rund 30’700 Hunde in die Schweiz
-                    importiert.<sup><a href="#q8">8</a></sup> Seit 2023 flacht die Kurve ab.
-                </p>
-                <p>
-                    Bei den Tierheimen ist es umgekehrt: Ende 2018 waren dort 2’156 Hunde
-                    registriert, Ende 2025 noch 1’288. Das sind rund 40 % weniger.
-                </p>
-                <!-- Kernzahl als Band: nur auf Handy und Tablet sichtbar -->
-                <p class="big-number"><span>Hunde im Tierheim seit 2018</span><strong>−40 %</strong><span>von 2’156 auf 1’288 Hunde</span></p>
+        <div class="container">
+            <p class="kicker">Kapitel 1</p>
+            <h2>In der Schweiz mehr Hunde, im Tierheim weniger</h2>
+            <p class="chapter-intro">
+                Die Zahlen stammen von der Firma Identitas AG. Diese betreibt im Auftrag der
+                Kantone die nationale Hundedatenbank AMICUS, in der jeder Hund in der
+                Schweiz registriert sein muss, auch jeder Hund im Tierheim.<sup><a href="#q9">9</a></sup>
+            </p>
+        </div>
+
+        <!-- Scrollytelling: die Grafik bleibt stehen, die Textkarten steuern, was sie zeigt -->
+        <div class="container split split--flip chart-scrolly">
+            <div class="chart-steps">
+                <div class="chart-step" data-step="1">
+                    <p class="info-card">
+                        Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen:
+                        von rund 502’000 Ende 2018 auf 552’538 Ende 2025.<sup><a href="#q1">1</a></sup>
+                        Am stärksten stieg sie in den Corona-Jahren. Mehr als die Hälfte der neuen
+                        Hunde stammte aus dem Ausland: 2020 wurden rund 30’700 Hunde in die Schweiz
+                        importiert.<sup><a href="#q8">8</a></sup> Seit 2023 flacht die Kurve ab.
+                    </p>
+                </div>
+                <div class="chart-step" data-step="2">
+                    <p class="info-card">
+                        Bei den Tierheimen ist es umgekehrt: Ende 2018 waren dort 2’156 Hunde
+                        registriert, Ende 2025 noch 1’288. Das sind rund 40 % weniger.
+                    </p>
+                </div>
+                <div class="chart-step" data-step="3">
+                    <p class="info-card" id="tipp-text">
+                        Haben Sie im Prolog geschätzt? Dann sehen Sie Ihren Tipp hier neben der echten Kurve.
+                    </p>
+                </div>
                 <p class="question">Wo ist die Welle geblieben?</p>
+                <!-- auf dem Handy steht die Quelle hier, unter den Karten -->
+                <p class="chart-source chart-source--mobile">
+                    Quelle: Identitas (<a href="https://tierstatistik.identitas.ch/de/">Hunde Schweiz</a>,
+                    <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Hunde in Tierheimen</a>), Dezember-Werte.
+                    Startjahr 2018: zwei Jahre nach dem Start von AMICUS (1.1.2016).
+                </p>
             </div>
 
             <figure class="chart-card chart-card--brown">
@@ -191,17 +207,19 @@
                 </div>
                 <p class="chart-legend">
                     <span><i class="swatch swatch--peach"></i>Hunde in der Schweiz</span>
-                    <span><i class="swatch swatch--cream"></i>Hunde im Tierheim</span>
+                    <span id="legend-heim"><i class="swatch swatch--cream"></i>Hunde im Tierheim</span>
                 </p>
-                <button class="replay" type="button" data-chart="chart-widerspruch"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Nochmals abspielen</button>
                 <figcaption class="chart-source">
-                    Quelle: <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Identitas, Hunde in Tierheimen</a>
-                    und <a href="https://tierstatistik.identitas.ch/de/">Hunde Schweiz</a>, jeweils Dezember-Wert.
-                    Veränderung = (Wert − Wert 2018) ÷ Wert 2018. Startjahr 2018: zwei Jahre nach dem Start
-                    von AMICUS (1.1.2016), damit die Anfangsphase der Datenbank nicht mitzählt.
+                    Quelle: Identitas (<a href="https://tierstatistik.identitas.ch/de/">Hunde Schweiz</a>,
+                    <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Hunde in Tierheimen</a>), Dezember-Werte.
+                    <details class="chart-note">
+                        <summary>Warum ab 2018?</summary>
+                        <p>2018 liegt zwei Jahre nach dem Start von AMICUS (1.1.2016). So zählt die Anfangsphase der Datenbank nicht mit.</p>
+                    </details>
                 </figcaption>
             </figure>
         </div>
+
     </section>
 
     <section class="section section--brown" id="falsche-spur">
@@ -210,22 +228,20 @@
                 <p class="kicker kicker--accent">Kapitel 2</p>
                 <h2>Die falsche Spur</h2>
                 <p>
-                    Auf den ersten Blick scheint die Erklärung klar: Die Zahl der registrierten
-                    Tierheime ist stark gestiegen, von 11 auf 91. Mehr Heime, also weniger Hunde
-                    pro Heim, also Entlastung.
+                    Vielleicht ist das alles nur ein Zählfehler? Die Statistik von Identitas
+                    beginnt erst 2016: Am 1. Januar 2016 löste die Hundedatenbank AMICUS die alte
+                    Datenbank ANIS ab.<sup><a href="#q9">9</a></sup> Ein Heim erscheint erst in der
+                    Statistik, wenn es in AMICUS erfasst ist. Seither ist die Zahl der erfassten Heime
+                    stark gestiegen: 11 im Jahr 2016, 42 im Jahr 2018, 91 Ende 2025.
                 </p>
                 <p>
-                    Die Statistik beginnt aber erst 2016: Am 1. Januar 2016 löste die neue
-                    Hundedatenbank AMICUS die alte Datenbank ANIS ab.<sup><a href="#q9">9</a></sup>
-                    Ein Heim erscheint erst in der Statistik, wenn es in AMICUS erfasst ist.
-                </p>
-                <p>
-                    Der Anstieg zeigt deshalb nicht, wie viele Heime neu eröffnet haben, sondern
-                    vor allem, wie viele in AMICUS erfasst sind. Dass ein einzelnes Heim heute
-                    weniger Hunde betreut, lässt sich daraus nicht ablesen.
+                    Wäre der Rückgang nur ein Zählfehler, müssten mit mehr erfassten Heimen auch mehr
+                    Hunde in der Statistik auftauchen. Das Gegenteil ist der Fall: Seit 2018 hat sich
+                    die Zahl der Heime mehr als verdoppelt, die Zahl der Hunde im Heim ist um rund
+                    40 % gesunken. Das spricht dafür, dass der Rückgang echt ist.
                 </p>
                 <details>
-                    <summary><svg class="icon"><use href="#paw"/></svg>So entsteht «weniger Hunde pro Heim»</summary>
+                    <summary><svg class="icon"><use href="#paw"/></svg>Warum «weniger Hunde pro Heim» nichts über Entlastung sagt</summary>
                     <p>
                         Teilt man die Hunde im Tierheim durch die Zahl der Heime, ergibt das
                         2018 rund 51 Hunde pro Heim (2’156 Hunde ÷ 42 Heime) und 2025 nur noch
@@ -238,28 +254,28 @@
                     </p>
                 </details>
                 <p class="statement statement--small">
-                    Drücken Sie in der Grafik auf «Ab 2018»: Der Anstieg schrumpft von +727 % auf +117 %.
+                    Die Spur führt ins Leere: Es gibt tatsächlich weniger Hunde im Heim.
+                    Warum arbeiten die Heime dann trotzdem am Limit?
                 </p>
             </div>
 
             <figure class="chart-card chart-card--bordeaux">
-                <p class="chart-label">Registrierte Tierheime mit Hunden, Stand Dezember</p>
-                <div class="toggles" role="group" aria-label="Startjahr wählen">
-                    <button class="toggle" type="button" data-start="2016" aria-pressed="true">Ab 2016</button>
-                    <button class="toggle" type="button" data-start="2018" aria-pressed="false">Ab 2018</button>
-                </div>
+                <p class="chart-label">Erfasste Heime und Hunde im Heim, jeweils Dezember</p>
                 <p class="chart-number">
-                    <span id="heime-prozent">+727 %</span>
-                    <span class="chart-number-note" id="heime-text">von 11 auf 91 Heime</span>
+                    <span id="heime-faktor">×2,2</span>
+                    <span class="chart-number-note" id="heime-text">mehr erfasste Heime, aber −40 % Hunde im Heim</span>
                 </p>
                 <div class="chart-box">
                     <canvas id="chart-heime" role="img"
-                            aria-label="Balkendiagramm der registrierten Tierheime von 11 im Jahr 2016 auf 91 im Jahr 2025."></canvas>
+                            aria-label="Kombiniertes Diagramm 2018 bis 2025: Die Zahl der erfassten Tierheime steigt von 42 auf 91, die Zahl der Hunde im Heim sinkt von 2’156 auf 1’288."></canvas>
                 </div>
-                <button class="replay" type="button" data-chart="chart-heime"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Nochmals abspielen</button>
+                <p class="chart-legend">
+                    <span><i class="swatch swatch--bar"></i>Erfasste Heime (linke Achse)</span>
+                    <span><i class="swatch swatch--peach"></i>Hunde im Heim (rechte Achse)</span>
+                </p>
                 <figcaption class="chart-source">
-                    Quelle: <a href="https://tierstatistik.identitas.ch/de/dogs-Centres.html">Identitas, Tierheime mit Hunden</a>, jeweils Dezember-Wert.
-                    Die Statistik beginnt mit AMICUS am 1.1.2016.
+                    Quelle: Identitas (<a href="https://tierstatistik.identitas.ch/de/dogs-Centres.html">Tierheime mit Hunden</a>,
+                    <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Hunde in Tierheimen</a>), Dezember-Werte.
                 </figcaption>
             </figure>
         </div>
@@ -304,11 +320,9 @@
                     <canvas id="chart-sts" role="img"
                             aria-label="Balkendiagramm der Aufnahmen in STS-Heimen: 2020 1’988, 2021 2’012, 2022 2’041, 2023 1’838, 2024 1’826, 2025 1’696, jeweils mit dem Anteil freiwillig abgegebener Hunde. Zum Vergleich: 1’288 Hunde in allen Heimen am Stichtag Dezember 2025."></canvas>
                 </div>
-                <button class="replay" type="button" data-chart="chart-sts"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>Nochmals abspielen</button>
                 <figcaption class="chart-source">
-                    Quellen: <a href="#q10">Schweizer Tierschutz STS</a> (auf Anfrage erhalten),
-                    <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Identitas</a> (Bestand).
-                    Der STS erfasst nur die Heime seiner Sektionen (2025: 66).
+                    Quellen: <a href="#q10">Schweizer Tierschutz STS</a> (66 Heime),
+                    <a href="https://tierstatistik.identitas.ch/de/dogs-AnimalCentres.html">Identitas</a> (Bestand, alle Heime).
                 </figcaption>
             </figure>
         </div>
@@ -399,18 +413,20 @@
             </div>
 
             <h3>Warum nehmen nicht mehr Menschen einen Heimhund? Drei Hürden:</h3>
-            <details>
-                <summary><svg class="icon"><use href="#paw"/></svg>Die Heime wählen streng aus</summary>
-                <p>Es gibt keinen Anspruch darauf, ein Tier zu übernehmen. Heime prüfen Wohnsituation, Finanzen und ob das Tier zum Haushalt passt.<sup><a href="#q6">6</a></sup></p>
-            </details>
-            <details>
-                <summary><svg class="icon"><use href="#paw"/></svg>Die meisten Heimhunde sind Mischlinge</summary>
-                <p>Die meisten Hunde in Tierheimen sind Mischlinge.<sup><a href="#q6">6</a></sup> Wer einen bestimmten Rassehund sucht, wird dort selten fündig. Viele Hunde kommen deshalb aus dem Ausland: Mehr als die Hälfte der 2020 neu registrierten Hunde stammte von dort.<sup><a href="#q8">8</a></sup></p>
-            </details>
-            <details>
-                <summary><svg class="icon"><use href="#paw"/></svg>Ältere Menschen gehen oft leer aus</summary>
-                <p>Tierheime achten bei der Vermittlung auch auf das Alter der neuen Halterinnen und Halter. 20 Minuten berichtet von Seniorinnen und Senioren, die deshalb keinen Hund aus einem Schweizer Tierheim bekamen.<sup><a href="#q7">7</a></sup></p>
-            </details>
+            <ul class="hurdles">
+                <li>
+                    <svg class="icon"><use href="#paw"/></svg>
+                    <p><strong>Die Heime wählen streng aus.</strong> Es gibt keinen Anspruch darauf, ein Tier zu übernehmen. Heime prüfen Wohnsituation, Finanzen und ob das Tier zum Haushalt passt.<sup><a href="#q6">6</a></sup></p>
+                </li>
+                <li>
+                    <svg class="icon"><use href="#paw"/></svg>
+                    <p><strong>Die meisten Heimhunde sind Mischlinge.<sup><a href="#q6">6</a></sup></strong> Wer einen bestimmten Rassehund sucht, wird dort selten fündig. Viele Hunde kommen deshalb aus dem Ausland: Mehr als die Hälfte der 2020 neu registrierten Hunde stammte von dort.<sup><a href="#q8">8</a></sup></p>
+                </li>
+                <li>
+                    <svg class="icon"><use href="#paw"/></svg>
+                    <p><strong>Ältere Menschen gehen oft leer aus.</strong> Tierheime achten bei der Vermittlung auch auf das Alter der neuen Halterinnen und Halter. 20 Minuten berichtet von Seniorinnen und Senioren, die deshalb keinen Hund aus einem Schweizer Tierheim bekamen.<sup><a href="#q7">7</a></sup></p>
+                </li>
+            </ul>
 
             <h3>Und 2025? Weniger Aufnahmen, keine Entlastung</h3>
             <p>
