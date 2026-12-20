@@ -49,7 +49,7 @@ Durch gegenseitiges Feedback konnten wir Unklarheiten frühzeitig klären, unser
 
 ## Fazit
 
-Die Recherche zeigt: Weniger Hunde im Tierheim bedeuten nicht weniger Arbeit. Die naheliegende Erklärung einer «Entlastung» hält dem Datencheck nicht stand, weil der Bestand nur einen Stichtag zeigt, die Aufnahmen hoch bleiben und schwer vermittelbare Hunde länger bleiben.
+Die Recherche zeigt: Weniger Hunde im Tierheim bedeutet nicht weniger Arbeit. Die naheliegende Erklärung einer «Entlastung» hält dem Datencheck nicht stand, weil der Bestand nur einen Stichtag zeigt, die Aufnahmen hoch bleiben und schwer vermittelbare Hunde länger bleiben.
 
 Spurensuche verbindet Datenaufbereitung, Webentwicklung und Storytelling. Während der Arbeit haben wir uns sowohl mit der technischen Verarbeitung der Daten als auch mit ihrer verständlichen Darstellung auseinandergesetzt. Besonders deutlich wurde, dass ein funktionierendes Datenprojekt nicht nur aus einzelnen technischen Komponenten besteht: Entscheidend ist auch, dass die Daten, die Geschichte und die Gestaltung zusammenpassen. Die Zusammenarbeit und die selbstständige Nachbearbeitung waren wichtige Bestandteile unseres Lernprozesses.
 
