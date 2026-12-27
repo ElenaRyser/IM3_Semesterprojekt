@@ -134,7 +134,7 @@ p {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: 4px 18px;
     margin-bottom: 6px;
 }
 
@@ -148,8 +148,18 @@ p {
 .dot--fast { background: var(--orange-light); }
 .dot--slow { background: var(--brown); box-shadow: 0 0 0 2px var(--cream); }
 
-.sim-legend .dot--slow {
-    margin-left: 10px;
+.sim-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Schmale Handys: die beiden Punkte untereinander */
+@media (max-width: 400px) {
+    .sim-legend {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 .hard-label {
@@ -162,7 +172,7 @@ p {
 /* Balken zeigt den Anteil an, man kann ihn nicht verschieben */
 .hard-bar {
     height: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
     background: rgba(243, 239, 231, 0.85);
     border-radius: 999px;
     overflow: hidden;
@@ -175,14 +185,6 @@ p {
     background: var(--orange);
     border-radius: 999px;
     transition: width 0.8s cubic-bezier(.2, .8, .2, 1);
-}
-
-.range-labels {
-    display: flex;
-    justify-content: space-between;
-    margin: 0 0 8px;
-    font-size: 12px;
-    opacity: 0.75;
 }
 
 .sim-text {
@@ -276,8 +278,8 @@ sup a {
 /* Hinweis: Symbolbilder, keine Tierheimhunde */
 .polaroid-area {
     position: relative;
-    container-type: inline-size;   /* Fotos und Sprechblase richten sich nach der Spaltenbreite */
-    --stack-w: min(100cqw, 400px);
+    --stack-share: 1;    /* Anteil der Spaltenbreite für die Fotos */
+    --stack-w: 400px;    /* wird in script.js aus der Spaltenbreite berechnet */
 }
 
 /* Hinweis als Sprechblase: erscheint, wenn man mit der Maus auf die Fotos geht */
@@ -337,6 +339,18 @@ sup a {
 /* Fazit-Text über die ganze Breite */
 #fazit .container > p {
     max-width: none;
+}
+
+/* Die abgegebene Fragestellung, auf die das Fazit antwortet */
+.fazit-question {
+    padding-left: var(--s2);
+    border-left: 3px solid var(--orange);
+    font-style: italic;
+}
+
+.fazit-question strong {
+    display: block;
+    font-style: normal;
 }
 
 .cards {
@@ -570,7 +584,6 @@ sup a {
 .polaroids {
     position: relative;
     display: block;
-    width: 100%;
     width: var(--stack-w);
     height: calc(var(--stack-w) * 0.6 + 140px);   /* so hoch wie die Fotos, kein Loch darunter */
     margin: 0 auto;
@@ -985,12 +998,10 @@ input[type="range"] {
 }
 
 .step.is-active .info-card {
-    border-left-color: var(--ink);
+    border-left-color: var(--orange);   /* aktive Karte immer orange, wie in Kapitel 1 */
     opacity: 1;
 }
 
-.step.is-active[data-mark="bestand"] .info-card   { border-left-color: var(--bordeaux); }
-.step.is-active[data-mark="aufnahmen"] .info-card { border-left-color: var(--orange); }
 
 /* --- Karten --- */
 .question {
@@ -1026,6 +1037,27 @@ input[type="range"] {
 
 .info-card-label {
     margin-bottom: var(--s1);
+}
+
+/* Eine Karte mit zwei Teilen nebeneinander (Kapitel 4), auf dem Handy untereinander */
+.info-card--split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s2) var(--s3);
+}
+
+.info-card--split p {
+    margin: 0;
+}
+
+.info-card--split p + p {
+    margin-top: var(--s1);
+}
+
+@media (max-width: 600px) {
+    .info-card--split {
+        grid-template-columns: 1fr;
+    }
 }
 
 .list-card {
@@ -1340,7 +1372,6 @@ details p {
         margin-bottom: 2px;
     }
 
-    .range-labels,
     .sim-control .small {
         display: none;
     }
@@ -1430,7 +1461,6 @@ details p {
 
 .swatch--peach { background: var(--orange-light); }
 .swatch--cream { background: var(--cream); }
-.swatch--bar { height: 12px; width: 14px; background: rgba(243, 239, 231, 0.35); }
 
 /* Zusatzinfo auf dunklem Hintergrund */
 .section--brown details {
@@ -1755,7 +1785,7 @@ body.is-compact {
 
     /* Stapel links in der Spalte, rechts bleibt Platz für das schräge Foto */
     .polaroid-area {
-        --stack-w: min(90cqw, 400px);
+        --stack-share: 0.9;
     }
 
     .polaroids {
@@ -1815,10 +1845,6 @@ body.is-compact {
     transition: opacity 0.3s;
 }
 
-.chart-source--mobile {
-    display: none;
-}
-
 @media (max-width: 860px) {
     /* Grafik klebt unter dem Kopf, die Karten scrollen darunter durch */
     .split > figure.chart-card.chart-card--brown:is(.chart-scrolly > figure) {
@@ -1847,11 +1873,8 @@ body.is-compact {
     }
 
     .chart-scrolly figure .chart-source {
-        display: none;
-    }
-
-    .chart-source--mobile {
-        display: block;
+        margin-top: 6px;
+        font-size: 12px;
     }
 
     .chart-steps {

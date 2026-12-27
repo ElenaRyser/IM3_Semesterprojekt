@@ -91,6 +91,8 @@ const LABEL_POSITIONS = {
     high:       ['left',  -14, -80],
 };
 
+// Die Funktionen in den beiden Plugins ruft Chart.js selbst auf (afterDatasetsDraw, afterInit usw.)
+// noinspection JSUnusedGlobalSymbols
 const pointLabels = {
     id: 'pointLabels',
     afterDatasetsDraw(chart, args, options) {
@@ -114,6 +116,7 @@ const pointLabels = {
 
 
 /* --- Plugin: Grafik von links nach rechts aufdecken --- */
+// noinspection JSUnusedGlobalSymbols
 const revealFromLeft = {
     id: 'revealFromLeft',
 
@@ -125,6 +128,7 @@ const revealFromLeft = {
             if (chart.$destroyed) return;
 
             chart.$reveal = Math.min((now - start) / REVEAL_DURATION, 1);
+            // noinspection JSCheckFunctionSignatures (chart.draw() ist eine Chart.js-Methode ohne Argumente)
             chart.draw();
 
             if (chart.$reveal < 1) requestAnimationFrame(frame);
@@ -212,6 +216,7 @@ function createWiderspruchChart(animate = true) {
     const heim = rows2018.map(row => percentChange(base.total_dogs_shelter, row.total_dogs_shelter));
 
     const landColor = chartStep === 2 ? 'rgba(242, 180, 138, 0.35)' : COLORS.peach;
+    /** @type {{datasetIndex: number, index: number, text: string, position: string, color?: string}[]} */
     const labels = [
         { datasetIndex: 0, index: lastIndex, text: formatPercent(land[lastIndex]), position: 'right', color: landColor },
     ];
@@ -240,7 +245,7 @@ function createWiderspruchChart(animate = true) {
         type: 'line',
         data: { labels: rows2018.map(row => row.year), datasets: datasets },
         options: {
-            layout: { padding: { top: 16, right: isSmall() ? 46 : 60 } },
+            layout: { padding: { top: 30, right: isSmall() ? 46 : 60 } },   // oben Platz für «Ihr Tipp»
             plugins: {
                 pointLabels: { labels: labels },
                 revealFromLeft: animate ? {} : false,   // ohne Aufdecken, wenn nur der Schritt wechselt
@@ -249,7 +254,7 @@ function createWiderspruchChart(animate = true) {
                 },
             },
             scales: {
-                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: function (value) { return shortYear(this.getLabelForValue(value)); } } },
+                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: (_, index) => shortYear(rows2018[index].year) } },
                 y: yAxis(-50, 20, 10, (value) => value === 0 ? (isSmall() ? '2018' : 'Stand 2018') : formatPercent(value)),
             },
         },
@@ -292,42 +297,48 @@ function updateHeimeText() {
     const factor = (last.animal_shelter / first.animal_shelter).toFixed(1).replace('.', ',');
 
     setText('heime-faktor', `×${factor}`);
-    setText('heime-text', `mehr erfasste Heime, aber ${formatPercent(percentChange(first.total_dogs_shelter, last.total_dogs_shelter))} Hunde im Heim`);
+    setText('heime-text', `erfasste Heime seit 2018 (${first.animal_shelter} → ${last.animal_shelter}), aber ${formatPercent(percentChange(first.total_dogs_shelter, last.total_dogs_shelter))} Hunde im Heim`);
 }
 
 function createHeimeChart() {
-    const heime = rows2018.map(row => row.animal_shelter);
-    const hunde = rows2018.map(row => row.total_dogs_shelter);
+    // Beide Linien als Veränderung seit 2018 auf einer Achse, wie in Grafik 1 (keine zweite y-Achse)
+    const base = rows2018[0];
     const lastIndex = rows2018.length - 1;
+    const heime = rows2018.map(row => percentChange(base.animal_shelter, row.animal_shelter));
+    const hunde = rows2018.map(row => percentChange(base.total_dogs_shelter, row.total_dogs_shelter));
+
+    /** @type {Object[]} */
+    const datasets = [
+        { label: 'Erfasste Heime', data: heime, borderColor: COLORS.cream, backgroundColor: COLORS.cream },
+        { label: 'Hunde im Heim', data: hunde, borderColor: COLORS.peach, backgroundColor: COLORS.peach },
+    ].map(dataset => ({ ...dataset, borderWidth: 3, tension: 0.3, pointRadius: 3 }));
 
     return new Chart(document.getElementById('chart-heime'), {
-        type: 'bar',
-        data: {
-            labels: rows2018.map(row => row.year),
-            datasets: [
-                { type: 'bar', label: 'Erfasste Heime', data: heime, yAxisID: 'y', backgroundColor: 'rgba(243, 239, 231, 0.35)', borderRadius: 4, order: 2 },
-                { type: 'line', label: 'Hunde im Heim', data: hunde, yAxisID: 'y2', borderColor: COLORS.peach, backgroundColor: COLORS.peach, borderWidth: 3, tension: 0.3, pointRadius: 3, order: 1 },
-            ],
-        },
+        type: 'line',
+        data: { labels: rows2018.map(row => row.year), datasets: datasets },
         options: {
-            layout: { padding: { top: 24, right: isSmall() ? 8 : 16 } },
+            layout: { padding: { top: 16, right: isSmall() ? 46 : 60 } },
             plugins: {
                 pointLabels: {
                     labels: [
-                        { datasetIndex: 0, index: 0, text: `${heime[0]} Heime`, position: 'aboveRight' },
-                        { datasetIndex: 0, index: lastIndex, text: `${heime[lastIndex]} Heime`, position: 'aboveLeft' },
-                        { datasetIndex: 1, index: 0, text: `${formatNumber(hunde[0])} Hunde`, position: 'aboveRight', color: COLORS.peach },
-                        { datasetIndex: 1, index: lastIndex, text: `${formatNumber(hunde[lastIndex])} Hunde`, position: 'belowLeft', color: COLORS.peach },
+                        { datasetIndex: 0, index: lastIndex, text: formatPercent(heime[lastIndex]), position: 'right' },
+                        { datasetIndex: 1, index: lastIndex, text: formatPercent(hunde[lastIndex]), position: 'right', color: COLORS.peach },
                     ],
                 },
                 tooltip: {
-                    callbacks: { label: (context) => context.datasetIndex === 0 ? `${context.parsed.y} erfasste Heime` : `${formatNumber(context.parsed.y)} Hunde im Heim` },
+                    callbacks: {
+                        label: (context) => {
+                            const row = rows2018[context.dataIndex];
+                            return context.datasetIndex === 0
+                                ? `Erfasste Heime: ${row.animal_shelter} (${formatPercent(context.parsed.y)})`
+                                : `Hunde im Heim: ${formatNumber(row.total_dogs_shelter)} (${formatPercent(context.parsed.y)})`;
+                        },
+                    },
                 },
             },
             scales: {
-                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: function (value) { return shortYear(this.getLabelForValue(value)); } } },
-                y: yAxis(0, 100, 25),
-                y2: { position: 'right', min: 0, max: 2500, ticks: { stepSize: 500, color: COLORS.peach, callback: formatNumber }, grid: { display: false }, border: { display: false } },
+                x: { grid: { display: false }, ticks: { maxRotation: 0, callback: (_, index) => shortYear(rows2018[index].year) } },
+                y: yAxis(-50, 150, 50, (value) => value === 0 ? (isSmall() ? '2018' : 'Stand 2018') : formatPercent(value)),
             },
         },
     });
@@ -437,7 +448,7 @@ document.getElementById('guess-replay').addEventListener('click', (event) => {
 });
 
 
-/* --- Navigation: dunkle Pille hinter dem aktuellen Kapitel --- */
+/* --- Kopf: Menü mit Kapiteln, Lesebalken, Knopf «nach oben» --- */
 const nav = document.querySelector('.nav');
 const navPill = document.querySelector('.nav-pill');
 const navLinks = document.querySelectorAll('.nav a');
@@ -459,7 +470,7 @@ function updateNav() {
         link.classList.toggle('is-active', index === activeIndex);
     });
 
-    // Kapitel im eingeklappten Kopf (Handy): Prolog, Kapitel 1 von 4 … Fazit
+    // Kapitel im eingeklappten Kopf: Prolog, Kapitel 1 von 4 … Fazit
     const last = navLinks.length - 1;
     let label = 'Start';
     if (activeIndex === 0) label = 'Prolog';
@@ -486,7 +497,7 @@ function updateNav() {
     }
 }
 
-// Burger-Menü (Handy): öffnen, schliessen, nach Klick auf ein Kapitel zu
+// Menü-Knopf: öffnen, schliessen, nach Klick auf ein Kapitel zu
 const menuButton = document.getElementById('menu-button');
 
 function setMenu(open) {
@@ -506,6 +517,35 @@ document.addEventListener('click', (event) => {
 window.addEventListener('scroll', updateNav, { passive: true });
 window.addEventListener('resize', updateNav);
 updateNav();
+
+// Lesebalken: Anteil der Seite, der schon gelesen ist
+const progress = document.getElementById('progress');
+function updateProgress() {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty('--p', String(total > 0 ? Math.min(window.scrollY / total, 1) : 0));
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+
+// Kopf: beim Runterscrollen einklappen, beim Hochscrollen wieder zeigen
+let lastScroll = window.scrollY;
+window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastScroll) < 6) return;
+    const compact = y > 80 && y > lastScroll && !nav.classList.contains('is-open');
+    document.body.classList.toggle('is-compact', compact);
+    lastScroll = y;
+}, { passive: true });
+window.addEventListener('resize', updateProgress);
+updateProgress();
+
+// Knopf «nach oben»: erscheint, sobald man eine Bildschirmhöhe gescrollt hat
+
+const toTop = document.getElementById('to-top');
+function updateToTop() {
+    toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+}
+window.addEventListener('scroll', updateToTop, { passive: true });
+updateToTop();
 
 
 /* --- Pfotenspur: erscheint vor dem Leser, verblasst hinter ihm --- */
@@ -540,7 +580,7 @@ function buildTrail() {
         chartScrolly.querySelector('figure').getBoundingClientRect().right;
 
     // Text zählt Zeile für Zeile (nur so breit wie der Text wirklich ist), Kästen als Ganzes
-    const isText = (element) => element.matches('p, h1, h2, h3, li, label') && !element.matches('.info-card');
+    const isText = (element) => element.matches('p, h1, h2, h3, li, label') && !element.matches('.info-card, .fazit-question');   // Ausgangsfrage samt Strich als Ganzes
     const range = document.createRange();
     const blocks = [];
     document.querySelectorAll(selector).forEach(element => {
@@ -909,7 +949,7 @@ new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).
 function setHard(value) {
     hardValue = Number(value);
     document.getElementById('hard-fill').style.width = `${hardValue / 50 * 100}%`;   // 50 % = ganzer Balken
-    setText('hard-value', `${value} %`);
+    setText('hard-value', `${value} von 100`);
 
     // Was man gerade sieht, in einem Satz
     const v = Number(value);
@@ -968,6 +1008,18 @@ function showDog(polaroid, url) {
 }
 
 // Polaroids wie ein Karussell: links = vorheriger Hund, Mitte = aktueller, rechts = nächster.
+// Breite des Fotostapels: Anteil der Spaltenbreite (--stack-share aus der CSS), höchstens 400 px
+const polaroidArea = document.querySelector('.polaroid-area');
+
+function updateStackWidth() {
+    const share = parseFloat(getComputedStyle(polaroidArea).getPropertyValue('--stack-share')) || 1;
+    const width = Math.min(polaroidArea.clientWidth * share, 400);
+    polaroidArea.style.setProperty('--stack-w', `${width}px`);
+}
+
+new ResizeObserver(updateStackWidth).observe(polaroidArea);
+updateStackWidth();
+
 function setupPolaroids(stack, images) {
     const count = images.length;
     let current = 0;   // Nummer des Hundes in der Mitte
@@ -1074,7 +1126,7 @@ function setupPolaroids(stack, images) {
 }
 
 
-/* --- Start: Daten laden, Zahlen und Grafiken einsetzen --- */
+/* --- Start: Daten laden, Zahlen, Grafiken, Pfotenspur und Hundebilder einsetzen --- */
 try {
     const data = await loadData(ENDPUNKT);
 
@@ -1093,33 +1145,8 @@ try {
 
 updateHeimeText();
 setText('kpi-aufnahmen', formatNumber(STS.total[STS.total.length - 1]));   // dieselbe Zahl wie in Grafik 3
-// Lesefortschritt (Handy): Anteil der Seite, der schon gelesen ist
-const progress = document.getElementById('progress');
-function updateProgress() {
-    const total = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.setProperty('--p', total > 0 ? Math.min(window.scrollY / total, 1) : 0);
-}
-window.addEventListener('scroll', updateProgress, { passive: true });
 
-// Kopf (Handy): beim Runterscrollen einklappen, beim Hochscrollen wieder zeigen
-let lastScroll = window.scrollY;
-window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (Math.abs(y - lastScroll) < 6) return;
-    const compact = y > 80 && y > lastScroll && !nav.classList.contains('is-open');
-    document.body.classList.toggle('is-compact', compact);
-    lastScroll = y;
-}, { passive: true });
-window.addEventListener('resize', updateProgress);
-updateProgress();
-
-const toTop = document.getElementById('to-top');
-function updateToTop() {
-    toTop.classList.toggle('is-visible', window.scrollY > window.innerHeight);
-}
-window.addEventListener('scroll', updateToTop, { passive: true });
-updateToTop();
-
+// Grafiken neu zeichnen, wenn zwischen schmalem und breitem Bildschirm gewechselt wird
 let wasSmall = isSmall();
 window.addEventListener('resize', () => {
     if (isSmall() === wasSmall) return;
