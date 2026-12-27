@@ -11,7 +11,7 @@ _FH Graubünden (FHGR)_
 
 ## Projektübersicht
 
-**Spurensuche** ist eine datenjournalistische Website über Hunde und Tierheime in der Schweiz. Seit 2018 ist die Zahl der registrierten Hunde um rund 10 % gestiegen, die Zahl der Hunde in Tierheimen aber um rund 40 % gesunken. Sind die Heime also entlastet? Die Data Story prüft diese naheliegende Erklärung mit Daten von Identitas und dem Schweizer Tierschutz STS und zeigt: Der Bestand an einem Stichtag sagt wenig über die Arbeit aus. Die Aufnahmen bleiben hoch, und schwer vermittelbare Hunde bleiben lange.
+**Spurensuche** ist eine datenjournalistische Website über Hunde und Tierheime in der Schweiz. Seit 2018 ist die Zahl der registrierten Hunde um rund 10 % gestiegen, die Zahl der Hunde in Tierheimen aber um rund 40 % gesunken. Sind die Heime also entlastet? Die Data Story prüft diese naheliegende Erklärung mit Daten von Identitas und dem Schweizer Tierschutz STS und zeigt: Ein Teil der Entlastung ist echt, der Bestand an einem Stichtag ist aber viel stärker gesunken als die Aufnahmen. Gleichzeitig vermitteln die STS-Heime deutlich weniger Hunde. Weniger Hunde im Heim heisst deshalb nicht automatisch weniger Arbeit.
 
 ## Die Story
 
@@ -22,9 +22,9 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 1. **Prolog – Das Bild im Kopf:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime und Medienberichte nach der Pandemie. Eine Schätzfrage: Wie hat sich die Zahl der Hunde in Schweizer Tierheimen seit 2018 verändert?
 2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 501’000 Ende 2018 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
 3. **Kapitel 2 – Die falsche Spur:** Ist der Rückgang nur ein Zählfehler? Die Statistik beginnt mit der Hundedatenbank AMICUS am 1.1.2016, seither wurden laufend Heime erfasst: 11 (2016), 42 (2018), 91 (2025). Obwohl sich die Zahl der erfassten Heime seit 2018 mehr als verdoppelt hat, ist die Zahl der Hunde im Heim um rund 40 % gesunken. Das spricht dafür, dass der Rückgang echt ist. «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist darum kein Beleg für Entlastung.
-4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht weniger Arbeit bedeutet.
-5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, entspannt hat sich die Lage dadurch nicht.
-6. **Fazit – Der Zwinger ist leerer, aber nicht leichter:** Was die Daten zeigen, was sie nicht zeigen und was das für die Heime heisst.
+4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht wenigerEine Simulation zeigt, warum ein kleinerer Bestand nicht automatisch weniger Arbeit bedeutet.
+5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, vermittelt wurden noch 695 Hunde (2020: 1’260). Entspannt hat sich die Lage laut Schweizer Tierschutz nicht.
+6. **Fazit – Der Zwinger ist leerer, aber nicht leichter:** Antwort auf die Fragestellung, was die Daten zeigen, was sie nicht zeigen und was das für die Heime heisst.
 
 Die Website ist als fortlaufende Data Story aufgebaut. Sie kombiniert Texte, Kennzahlen und Diagramme.
 
@@ -43,16 +43,16 @@ Eine weitere Herausforderung war das Zusammenspiel von Frontend und Backend. Die
 - **Datenaufbereitung:** Wir haben gelernt, dass Rohdaten nicht automatisch in der Form vorliegen, die das Frontend benötigt. Die Struktur und das Format müssen zum jeweiligen Verwendungszweck passen.
 - **Frontend und Backend verbinden:** Das Projekt hat gezeigt, wie wichtig ein gemeinsames Verständnis der Datenstruktur ist, damit die Daten im Frontend korrekt visualisiert werden.
 - **Selbstständiges Problemlösen:** Weil nicht alle Schritte im Unterricht für uns direkt nachvollziehbar waren, mussten wir vieles selbstständig recherchieren, testen und nacharbeiten. Hier haben wir viel mit KI gearbeitet, die uns Schritt für Schritt den Prozess geschrieben und erklärt hat, sodass wir unseren Code auch verstehen.
-- **Kommunikation im Team und Zusammenarbeit:** Eine regelmässige Kommunikation war entscheidend, um die Arbeit von Frontend und Backend aufeinander abzustimmen. 
-Wir informierten uns gegenseitig über unsere aktuellen Arbeitsschritte und den Projektstand, sodass alle Beteiligten wussten, woran die anderen arbeiteten. 
-Durch gegenseitiges Feedback konnten wir Unklarheiten frühzeitig klären, unsere Arbeit vereinheitlichen und das Projekt laufend verbessern. Rückblickend ist uns die Zusammenarbeit gut gelungen, wodurch die einzelnen Bestandteile zu einem stimmigen Gesamtergebnis zusammengeführt werden konnten.
+- **Kommunikation im Team und Zusammenarbeit:** Eine regelmässige Kommunikation war entscheidend, um die Arbeit von Frontend und Backend aufeinander abzustimmen.
+  Wir informierten uns gegenseitig über unsere aktuellen Arbeitsschritte und den Projektstand, sodass alle Beteiligten wussten, woran die anderen arbeiteten.
+  Durch gegenseitiges Feedback konnten wir Unklarheiten frühzeitig klären, unsere Arbeit vereinheitlichen und das Projekt laufend verbessern. Rückblickend ist uns die Zusammenarbeit gut gelungen, wodurch die einzelnen Bestandteile zu einem stimmigen Gesamtergebnis zusammengeführt werden konnten.
 
 ## Fazit
 
-Die Recherche zeigt: Weniger Hunde im Tierheim bedeuten nicht weniger Arbeit. Die naheliegende Erklärung einer «Entlastung» hält dem Datencheck nicht stand, weil der Bestand nur einen Stichtag zeigt, die Aufnahmen hoch bleiben und schwer vermittelbare Hunde länger bleiben.
+Die Recherche zeigt: Weniger Hunde im Tierheim heisst nicht automatisch weniger Arbeit. Ein Teil der Entlastung ist echt, der Bestand ist aber viel stärker gesunken als die Aufnahmen, und die STS-Heime vermitteln heute rund 45 % weniger Hunde als 2020. Den Belegungsdruck selbst misst keine öffentliche Statistik.
 
 Spurensuche verbindet Datenaufbereitung, Webentwicklung und Storytelling. Während der Arbeit haben wir uns sowohl mit der technischen Verarbeitung der Daten als auch mit ihrer verständlichen Darstellung auseinandergesetzt. Besonders deutlich wurde, dass ein funktionierendes Datenprojekt nicht nur aus einzelnen technischen Komponenten besteht: Entscheidend ist auch, dass die Daten, die Geschichte und die Gestaltung zusammenpassen. Die Zusammenarbeit und die selbstständige Nachbearbeitung waren wichtige Bestandteile unseres Lernprozesses.
-
+ 
 ---
 
 ## Benutzte Ressourcen
@@ -99,10 +99,10 @@ Die Datenverarbeitung folgt einer ETL-Pipeline. Dabei werden die Daten aus versc
 
 Mit der Datei `schema.sql` wird die Struktur der MySQL-Datenbank definiert. Sie enthält zwei separate Tabellen:
 
-| Tabelle | Inhalt |
-| --- | --- |
+| Tabelle                  | Inhalt                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `monthly_dog_statistics` | Monatliche Statistiken zu registrierten Hunden, Hunden in Tierheimen und der Anzahl registrierter Tierheime. Die Daten werden anhand von Jahr und Monat zugeordnet. |
-| `dog_images` | Validierte Bild-URLs von Hunden. Die Tabelle enthält die Bild-URL (`imageUrl`) und den Validierungsstatus (`validated`). |
+| `dog_images`             | Validierte Bild-URLs von Hunden. Die Tabelle enthält die Bild-URL (`imageUrl`) und den Validierungsstatus (`validated`).                                            |
 
 Die beiden Tabellen enthalten unterschiedliche Daten. Die Hundebilder stammen aus der Dog CEO API und haben keinen direkten statistischen Zusammenhang mit den monatlichen Hundestatistiken.
 
@@ -157,10 +157,10 @@ Die Statistiken und Hundebilder werden in getrennten Tabellen gespeichert. Dadur
 
 `unload.php` liest die benötigten Daten aus der Datenbank und gibt sie als JSON aus. Das Frontend (`script.js`) ruft die Datei per `fetch()` auf.
 
-| Aufruf | Inhalt |
-| --- | --- |
-| `unload.php` | Monatliche Statistiken 2016–2025 aus `monthly_dog_statistics`, chronologisch sortiert |
-| `unload.php?dataset=images` | Validierte Bild-URLs aus `dog_images` |
+| Aufruf                      | Inhalt                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `unload.php`                | Monatliche Statistiken 2016–2025 aus `monthly_dog_statistics`, chronologisch sortiert |
+| `unload.php?dataset=images` | Validierte Bild-URLs aus `dog_images`                                                 |
 
 - Es werden nur die Spalten abgefragt, die das Frontend braucht (kein `SELECT *`). Mit `AS` erhalten sie die mit dem Frontend vereinbarten Namen (`animal_shelter`, `total_dogs_shelter`, `registered_dogs`, `image_dog`).
 - Nur die Werte `months` und `images` sind als Parameter erlaubt, alles andere wird mit Status 400 abgelehnt.
@@ -197,7 +197,7 @@ JSON
 ↓
 Frontend / Diagramme und Data Story
 ```
-
+ 
 ---
 
 ## Bilddokumentation
@@ -213,17 +213,17 @@ Frontend / Diagramme und Data Story
 ### Foto des Marktstands
 
 ![Foto des Marktstands](img/screenshots/marktstand.jpeg)
-
+ 
 ---
 
 ## Datenstand und Methodik
 
-| | Identitas (Datenbank) | Schweizer Tierschutz STS |
-| --- | --- | --- |
-| **Bezug** | 3 CSV-Dateien, heruntergeladen am 12.10.2026, 13:43 Uhr | per E-Mail erhalten am 24.09.2026 |
-| **Zeitraum der Daten** | Januar 2016 bis August 2026 | 2020 bis 2025 |
-| **Was ein Wert bedeutet** | Bestand am Monatsende (Stichtag): so viele Hunde bzw. Heime waren am letzten Tag des Monats registriert | Aufnahmen im ganzen Jahr in den Heimen der STS-Sektionen |
-| **Weg auf die Website** | ETL → Datenbank → `unload.php` | direkt im JavaScript hinterlegt |
+|                           | Identitas (Datenbank)                                                                                   | Schweizer Tierschutz STS                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **Bezug**                 | 3 CSV-Dateien, heruntergeladen am 12.10.2026, 13:43 Uhr                                                 | per E-Mail erhalten am 24.09.2026                                          |
+| **Zeitraum der Daten**    | Januar 2016 bis August 2026                                                                             | 2020 bis 2025                                                              |
+| **Was ein Wert bedeutet** | Bestand am Monatsende (Stichtag): so viele Hunde bzw. Heime waren am letzten Tag des Monats registriert | Aufnahmen und Vermittlungen im ganzen Jahr in den Heimen der STS-Sektionen |
+| **Weg auf die Website**   | ETL → Datenbank → `unload.php`                                                                          | direkt im JavaScript hinterlegt                                            |
 
 - **Nur ganze Jahre:** Die Story vergleicht ganze Jahre von 2016 bis 2025. Für 2026 liegen erst die Monate Januar bis August vor. Die Daten werden zwar vollständig in die Datenbank geladen, `unload.php` gibt aber nur 2016–2025 aus.
 - **Jahresvergleiche mit dem Dezember-Wert:** Wenn die Website «Ende 2018» oder «Ende 2025» nennt, ist der Bestand am 31. Dezember des jeweiligen Jahres gemeint.
@@ -240,6 +240,8 @@ Dabei gelten folgende Grenzen:
 - AMICUS gibt es erst seit dem 1.1.2016, frühere Jahre fehlen.
 - Identitas zählt alle Heime, der STS nur die Heime seiner Sektionen (2025: 66).
 - Zur Aufenthaltsdauer der Hunde und zur Zahl der Plätze pro Heim gibt es keine Daten.
+- Ob die Heime jeden Hund in AMICUS auf sich eintragen, ist nicht bekannt.
+- «Vermittelt» zählt beim STS auch Hunde, die zu ihren Besitzerinnen und Besitzern zurückgehen.
 
 ---
 
@@ -250,3 +252,4 @@ Dabei gelten folgende Grenzen:
 **Frontend:** Lea Kamber, Cátia Guerreiro  
 **Backend:** Elena Ryser, Cenia Revel  
 **Modul:** Interaktive Medien III (IM3)
+ 
