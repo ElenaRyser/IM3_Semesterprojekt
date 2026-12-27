@@ -278,8 +278,8 @@ sup a {
 /* Hinweis: Symbolbilder, keine Tierheimhunde */
 .polaroid-area {
     position: relative;
-    container-type: inline-size;   /* Fotos und Sprechblase richten sich nach der Spaltenbreite */
-    --stack-w: min(100cqw, 400px);
+    --stack-share: 1;    /* Anteil der Spaltenbreite für die Fotos */
+    --stack-w: 400px;    /* wird in script.js aus der Spaltenbreite berechnet */
 }
 
 /* Hinweis als Sprechblase: erscheint, wenn man mit der Maus auf die Fotos geht */
@@ -1785,7 +1785,7 @@ body.is-compact {
 
     /* Stapel links in der Spalte, rechts bleibt Platz für das schräge Foto */
     .polaroid-area {
-        --stack-w: min(90cqw, 400px);
+        --stack-share: 0.9;
     }
 
     .polaroids {

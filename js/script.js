@@ -1008,6 +1008,18 @@ function showDog(polaroid, url) {
 }
 
 // Polaroids wie ein Karussell: links = vorheriger Hund, Mitte = aktueller, rechts = nächster.
+// Breite des Fotostapels: Anteil der Spaltenbreite (--stack-share aus der CSS), höchstens 400 px
+const polaroidArea = document.querySelector('.polaroid-area');
+
+function updateStackWidth() {
+    const share = parseFloat(getComputedStyle(polaroidArea).getPropertyValue('--stack-share')) || 1;
+    const width = Math.min(polaroidArea.clientWidth * share, 400);
+    polaroidArea.style.setProperty('--stack-w', `${width}px`);
+}
+
+new ResizeObserver(updateStackWidth).observe(polaroidArea);
+updateStackWidth();
+
 function setupPolaroids(stack, images) {
     const count = images.length;
     let current = 0;   // Nummer des Hundes in der Mitte
