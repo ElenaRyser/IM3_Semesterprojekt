@@ -20,7 +20,7 @@ Die Website führt in mehreren Abschnitten durch die Daten und die daraus entste
 **Fragestellung:** Wie hat sich das Verhältnis zwischen der allgemeinen Hundepopulation in der Schweiz, der physischen Tierheim-Infrastruktur und dem tatsächlichen Belegungsdruck in den Tierheimen zwischen 2018 und 2025 entwickelt?
 
 1. **Prolog – Das Bild im Kopf:** Einstieg über die verbreitete Vorstellung überfüllter Tierheime und Medienberichte nach der Pandemie. Eine Schätzfrage: Wie hat sich die Zahl der Hunde in Schweizer Tierheimen seit 2018 verändert?
-2. **Kapitel 1 – Der Widerspruch:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 501’000 Ende 2018 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
+2. **Kapitel 1 – In der Schweiz mehr Hunde, im Tierheim weniger:** Seit 2018 ist die Zahl der registrierten Hunde in der Schweiz um rund 10 % gestiegen (von rund 501’000 Ende 2018 auf 552’538 Ende 2025). In den Tierheimen ist es umgekehrt: von 2’156 Hunden Ende 2018 auf 1’288 Ende 2025, rund 40 % weniger.
 3. **Kapitel 2 – Die falsche Spur:** Ist der Rückgang nur ein Zählfehler? Die Statistik von Identitas beginnt mit der Hundedatenbank AMICUS am 1.1.2016. Durch die gesetzlichen Änderungen mussten sich Tierheime neu registrieren lassen, weshalb zunehmend auch bereits bestehende Heime in der Statistik auftauchten: 42 im Jahr 2018, 91 Ende 2025. Obwohl sich die Zahl der erfassten Heime damit mehr als verdoppelt hat, ist die Zahl der Hunde im Heim im gleichen Zeitraum um rund 40 % gesunken. Der Rückgang lässt sich also nicht einfach durch eine unvollständige Erfassung erklären. Auch die Kennzahl «51 Hunde pro Heim 2018, 14 im Jahr 2025» ist kein Beleg für eine tatsächliche Entlastung: Neu erfasste Heime verändern den Durchschnitt, ohne dass sich die Situation in den einzelnen Heimen verbessert haben muss.
 4. **Kapitel 3 – Zwei Arten zu zählen:** Identitas zählt, wie viele Hunde an einem Stichtag im Heim sind (das Foto), der Schweizer Tierschutz STS, wie viele im Lauf eines Jahres ankommen (der Film). 2024 nahmen die STS-Heime 1’826 Hunde auf, nur 12 weniger als im Vorjahr; 1’009 davon wurden freiwillig abgegeben, 17 % mehr als 2023. Eine Simulation zeigt, warum ein kleinerer Bestand nicht weniger Arbeit bedeutet.
 5. **Kapitel 4 – Wer schnell geht und wer bleibt:** Die meisten Hunde finden schnell ein Zuhause, alte, kranke und schwierige Hunde bleiben lange. Dazu drei Hürden bei der Vermittlung. 2025 nahmen die STS-Heime 1’696 Hunde auf, entspannt hat sich die Lage dadurch nicht.
@@ -85,6 +85,7 @@ Die Hundebilder dienen der visuellen Gestaltung und haben keinen direkten Zusamm
 - **PHP** — Verarbeitung der Daten und Bereitstellung der Datenbankinhalte.
 - **MySQL** — Speicherung der aufbereiteten statistischen Daten.
 - **Chart.js** — Darstellung der Diagramme.
+- **Google Fonts** — Schriften Fredoka One (Titel) und Roboto (Fliesstext).
 - **Hostpoint** — Hosting der Website und Datenbank.
 - **GitHub** — Versionsverwaltung und Zusammenarbeit am Code.
 - **PhpStorm** — Bearbeitung der Projektdateien und Upload auf den Server per FTP.
