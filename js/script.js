@@ -51,9 +51,9 @@ function percentChange(start, end) {
 function formatPercent(percent) {
     const rounded = Math.round(percent);
 
-    if (rounded > 0) return `+${rounded} %`;
-    if (rounded < 0) return `−${Math.abs(rounded)} %`;
-    return '±0 %';
+    if (rounded > 0) return `+${rounded}\u202F%`;
+    if (rounded < 0) return `−${Math.abs(rounded)}\u202F%`;
+    return '±0\u202F%';
 }
 
 function setText(id, text) {
@@ -413,7 +413,7 @@ document.getElementById('guess-button').addEventListener('click', (event) => {
     pinReal.style.left = pinPosition(realChange);
 
     const difference = Math.abs(tipp - realChange);
-    const fact = `Die Zahl der Heimhunde ist um rund ${Math.abs(realChange)} % gesunken, obwohl es im Land mehr Hunde gibt.`;
+    const fact = `Die Zahl der Heimhunde ist um rund ${Math.abs(realChange)}\u202F% gesunken, obwohl es im Land mehr Hunde gibt.`;
     setText('guess-result', difference === 0
         ? `Genau getroffen! ${fact}`
         : `Sie lagen ${difference} Prozentpunkte ${tipp > realChange ? 'zu hoch' : 'zu tief'}. ${fact}`);
@@ -435,7 +435,7 @@ document.getElementById('guess-replay').addEventListener('click', (event) => {
     document.getElementById('guess-button').disabled = false;
 
     pinTipp.style.left = pinPosition(0);
-    pinTipp.textContent = 'Ihr Tipp: ±0 %';
+    pinTipp.textContent = 'Ihr Tipp: ±0\u202F%';
     pinReal.style.opacity = '0';
     pinReal.style.left = pinPosition(0);
 
