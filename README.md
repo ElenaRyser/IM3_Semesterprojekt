@@ -92,6 +92,18 @@ Die Hundebilder dienen der visuellen Gestaltung und haben keinen direkten Zusamm
 
 ---
 
+## Projekt einrichten
+
+Die Datei `config.php` mit den Zugangsdaten ist aus Sicherheitsgründen nicht im Repository (sie ist in `.gitignore` eingetragen). So wird das Projekt auf einem eigenen Server eingerichtet:
+
+1. `config.template.php` im Hauptordner kopieren, in `config.php` umbenennen und die Zugangsdaten der Datenbank sowie einen eigenen Schlüssel für `$etlKey` eintragen.
+2. `sql/schema.sql` einmal in phpMyAdmin ausführen, um die Tabellen anzulegen.
+3. Alle Dateien per FTP auf den Server laden.
+4. `php/load.php?key=…` im Browser aufrufen, um die Daten in die Datenbank zu laden.
+5. `index.html` öffnen.
+
+---
+
 ## Technische Umsetzung und Datenfluss
 
 Die Datenverarbeitung folgt einer ETL-Pipeline. Dabei werden die Daten aus verschiedenen Quellen eingelesen (Extract), aufbereitet (Transform), in der Datenbank gespeichert (Load) und für die Darstellung auf der Website wieder ausgelesen (Unload).
